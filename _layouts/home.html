@@ -14,6 +14,27 @@ layout: default
     var blocks = document.querySelectorAll('.reveal');
     var i;
 
+    /* Header links such as /#publications: scroll to the section of this page. */
+    var goTo = function (hash, smooth) {
+      var target = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+      if (!target) { return false; }
+      target.scrollIntoView({ behavior: smooth && !calm ? 'smooth' : 'auto', block: 'start' });
+      return true;
+    };
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest ? event.target.closest('.masthead a[href*="#"]') : null;
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) { return; }
+      var url = new URL(link.href, window.location.href);
+      if (url.pathname !== window.location.pathname || !goTo(url.hash, true)) { return; }
+      event.preventDefault();
+      event.stopPropagation();
+      if (window.history && window.history.pushState) { window.history.pushState(null, '', url.hash); }
+    }, true);
+    /* Arriving from another page with a hash: scroll again once the images have set the layout. */
+    window.addEventListener('load', function () {
+      window.setTimeout(function () { goTo(window.location.hash, false); }, 80);
+    });
+
     if (calm || !('IntersectionObserver' in window)) {
       for (i = 0; i < blocks.length; i++) { blocks[i].classList.add('is-visible'); }
     } else {
