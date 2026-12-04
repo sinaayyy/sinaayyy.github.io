@@ -95,7 +95,7 @@
       hit.addEventListener('pointermove', function (event) {
         if (!ready || event.pointerType === 'touch') { return; }
         var box = hit.getBoundingClientRect();
-        var x = (event.clientX - (box.left + box.width / 2)) / (box.width / 2);
+        var x = (event.clientX - (box.left + box.width / 2)) / (box.width * 0.4);
         forget();
         aim(1 - Math.max(-1, Math.min(1, x)));
       });
