@@ -7,7 +7,7 @@ author_profile: true
 
 {% include base_path %}
 
-{% assign themes = "Research|Challenges|Products|Software" | split: "|" %}
+{% assign themes = "Research|Challenges|Software|Products" | split: "|" %}
 {% for theme in themes %}
   {% assign items = site.portfolio | where: "theme", theme | sort: "order" %}
   {% if items.size > 0 %}

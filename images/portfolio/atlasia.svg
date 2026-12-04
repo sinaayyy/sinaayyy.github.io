@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">AtlasIA: community translations between Darija and English are cleaned, then feed translation models, a Darija language model and the TerjamaBench benchmark</title>
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#23408e"/>
+    </marker>
+    <marker id="clay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c8553d"/>
+    </marker>
+  </defs>
+
+  <!-- Sand background and the Atlas mountains -->
+  <rect width="800" height="450" fill="#f7f0e3"/>
+  <path d="M0 450 V392 L110 330 L190 378 L300 304 L410 384 L500 336 L620 398 L720 350 L800 390 V450 Z" fill="#ecdfc6"/>
+  <path d="M300 304 L272 323 L290 319 L300 330 L312 318 L330 324 Z M110 330 L88 342 L104 340 L112 348 L122 340 L134 345 Z M500 336 L480 347 L494 345 L502 353 L511 345 L524 349 Z M720 350 L702 359 L715 358 L721 365 L729 358 L740 362 Z" fill="#ffffff" opacity="0.85"/>
+  <path d="M0 450 V424 L140 376 L260 420 L380 366 L520 424 L640 384 L800 432 V450 Z" fill="#e0cfae"/>
+  <text x="32" y="438" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#7d6943">ATLASIA  /  OPEN-SOURCE AI FOR MOROCCAN ARABIC</text>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#23408e">
+    <text x="36" y="58">COMMUNITY TRANSLATIONS</text>
+    <text x="318" y="58">CLEANING</text>
+    <text x="544" y="58">WHAT IT FEEDS</text>
+  </g>
+
+  <!-- Two speech bubbles: Darija and English -->
+  <path d="M58 78 H176 A22 22 0 0 1 198 100 V124 A22 22 0 0 1 176 146 H88 L64 166 L68 146 H58 A22 22 0 0 1 36 124 V100 A22 22 0 0 1 58 78 Z" fill="#23408e"/>
+  <text x="117" y="113" text-anchor="middle" font-family="'Segoe UI', Tahoma, Arial, sans-serif" font-size="25" fill="#ffffff">لاباس؟</text>
+  <text x="117" y="134" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#ffffff" opacity="0.8">labas?</text>
+  <path d="M112 176 H230 A22 22 0 0 1 252 198 V214 A22 22 0 0 1 230 236 H222 L226 256 L202 236 H112 A22 22 0 0 1 90 214 V198 A22 22 0 0 1 112 176 Z" fill="#c8553d"/>
+  <text x="171" y="213" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">All good?</text>
+  <text x="36" y="290" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#6b5a3c">collected on atlasia.ma</text>
+
+  <path d="M262 150 C282 150 288 124 310 116" fill="none" stroke="#c8553d" stroke-width="2.6" stroke-linecap="round" marker-end="url(#clay)"/>
+
+  <!-- A funnel: only the valid sentences go through -->
+  <path d="M318 82 H490 L432 162 V236 H376 V162 Z" fill="#ffffff" stroke="#23408e" stroke-width="2.6" stroke-linejoin="round"/>
+  <g fill="#23408e">
+    <circle cx="346" cy="103" r="8"/><circle cx="404" cy="103" r="8"/><circle cx="462" cy="103" r="8"/>
+    <circle cx="390" cy="134" r="8"/>
+    <circle cx="404" cy="184" r="8"/><circle cx="404" cy="210" r="8"/>
+  </g>
+  <circle cx="375" cy="103" r="7" fill="none" stroke="#b7a784" stroke-width="2" stroke-dasharray="3 3"/>
+  <circle cx="433" cy="103" r="7.5" fill="#ffffff" stroke="#c8553d" stroke-width="2"/>
+  <path d="M429 99 L437 107 M437 99 L429 107" stroke="#c8553d" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="420" cy="134" r="7.5" fill="#ffffff" stroke="#c8553d" stroke-width="2"/>
+  <path d="M416 130 L424 138 M424 130 L416 138" stroke="#c8553d" stroke-width="2" stroke-linecap="round"/>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#6b5a3c">
+    <circle cx="326" cy="268" r="6" fill="none" stroke="#b7a784" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="340" y="273">empty text</text>
+    <circle cx="326" cy="292" r="6.5" fill="#ffffff" stroke="#c8553d" stroke-width="2"/>
+    <path d="M322.5 288.5 L329.5 295.5 M329.5 288.5 L322.5 295.5" stroke="#c8553d" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="340" y="297">not Darija (language ID)</text>
+  </g>
+
+  <!-- From the funnel to the three uses -->
+  <g fill="none" stroke="#23408e" stroke-width="2.6" stroke-linecap="round">
+    <path d="M438 198 C486 198 488 110 534 110" marker-end="url(#blue)"/>
+    <path d="M438 198 C482 198 492 180 534 180" marker-end="url(#blue)"/>
+    <path d="M438 198 C486 198 488 250 534 250" marker-end="url(#blue)"/>
+  </g>
+
+  <g stroke="#23408e" stroke-width="2.6">
+    <rect x="542" y="80" width="230" height="60" rx="18" fill="#ffffff"/>
+    <rect x="542" y="150" width="230" height="60" rx="18" fill="#ffffff"/>
+    <rect x="542" y="220" width="230" height="60" rx="18" fill="#23408e"/>
+  </g>
+  <g fill="none" stroke="#23408e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M560 104 H588 M581 97 L588 104 L581 111"/>
+    <path d="M588 118 H560 M567 111 L560 118 L567 125"/>
+    <path d="M565 166 H585 A6 6 0 0 1 591 172 V184 A6 6 0 0 1 585 190 H576 L568 198 V190 H565 A6 6 0 0 1 559 184 V172 A6 6 0 0 1 565 166 Z"/>
+  </g>
+  <g fill="#ffffff">
+    <rect x="560" y="236" width="30" height="7" rx="2"/><rect x="560" y="247" width="20" height="7" rx="2" opacity="0.8"/><rect x="560" y="258" width="25" height="7" rx="2" opacity="0.6"/>
+  </g>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700">
+    <text x="606" y="106" fill="#23408e">Terjman</text>
+    <text x="606" y="176" fill="#23408e">Atlas-Chat</text>
+    <text x="606" y="246" fill="#ffffff">TerjamaBench</text>
+  </g>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5">
+    <text x="606" y="125" fill="#6b5a3c">translation models</text>
+    <text x="606" y="195" fill="#6b5a3c">Darija language model</text>
+    <text x="606" y="265" fill="#ffffff" opacity="0.88">850-sentence benchmark</text>
+  </g>
+</svg>
