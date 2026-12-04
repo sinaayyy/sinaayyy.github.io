@@ -7,10 +7,10 @@ featured: true
 order: 4
 kind: "Open source"
 image: "portfolio/obsidian-reporter.svg"
-image_alt: "A graph of report notes builds itself: dashboard, project, month, weeks, then one note per day"
+image_alt: "A graph of report notes grows and rearranges itself: a dashboard, seven projects of different sizes, their weeks and daily notes"
 ---
 
-![A graph of report notes builds itself: dashboard, project, month, weeks, then one note per day](/images/portfolio/obsidian-reporter.svg)
+![A graph of report notes grows and rearranges itself: a dashboard, seven projects of different sizes, their weeks and daily notes](/images/portfolio/obsidian-reporter.svg)
 
 **What it is for.** Writing down what you did each day takes time, so most developers skip it, and team leads and managers then have to ask. This skill writes that record for you. At the end of the day you run one command in Claude Code: it reads the Git commits of your projects and writes the reports as notes in your Obsidian vault.
 
