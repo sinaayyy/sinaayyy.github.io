@@ -68,9 +68,13 @@ layout: default
     picture.setAttribute('clip-path', 'url(#lpball-clip)');
     var ring = document.createElementNS(NS, 'path');
     ring.setAttribute('class', 'lpball__ring');
+    var hit = document.createElementNS(NS, 'circle');
+    hit.setAttribute('r', '109');
+    hit.setAttribute('class', 'lpball__hit');
     svg.appendChild(clip);
     svg.appendChild(picture);
     svg.appendChild(ring);
+    svg.appendChild(hit);
 
     var current = 0;
     var frame = null;
@@ -102,9 +106,42 @@ layout: default
     figure.classList.add('lpball--live');
 
     if (!calm) {
+      var ready = false;
+      var goal = 1;
+      var chasing = null;
+      /* While the pointer is on the photo, p follows its distance to the centre:
+         p = 2 on the rim, growing towards the centre (s = 2 / p is the relative radius). */
+      var chase = function () {
+        var gap = goal - current;
+        if (Math.abs(gap) < 0.004) {
+          draw(goal);
+          chasing = null;
+          return;
+        }
+        draw(current + gap * 0.18);
+        chasing = window.requestAnimationFrame(chase);
+      };
+      var follow = function (event) {
+        if (!ready) { return; }
+        var box = hit.getBoundingClientRect();
+        var dx = event.clientX - (box.left + box.width / 2);
+        var dy = event.clientY - (box.top + box.height / 2);
+        var radius = Math.sqrt(dx * dx + dy * dy) / (box.width / 2);
+        goal = Math.max(0.12, Math.min(1, radius));
+        if (frame) { window.cancelAnimationFrame(frame); frame = null; }
+        if (!chasing) { chasing = window.requestAnimationFrame(chase); }
+      };
+      var release = function () {
+        if (!ready) { return; }
+        goal = 1;
+        if (!chasing) { chasing = window.requestAnimationFrame(chase); }
+      };
       window.setTimeout(function () { morph(1, 1700); }, 700);
-      figure.addEventListener('mouseenter', function () { morph(0.5, 450); });
-      figure.addEventListener('mouseleave', function () { morph(1, 450); });
+      window.setTimeout(function () { ready = true; }, 2500);
+      hit.addEventListener('pointermove', follow);
+      hit.addEventListener('pointerdown', follow);
+      hit.addEventListener('pointerleave', release);
+      hit.addEventListener('pointercancel', release);
     }
   })();
 </script>

@@ -6,7 +6,11 @@ theme: "Products"
 featured: true
 order: 1
 kind: "Website"
+image: "portfolio/moment.jpg"
+image_alt: "Home page of the Moment rental website, with a delivery map"
 ---
+
+![Home page of the Moment rental website, with a delivery map](/images/portfolio/moment.jpg)
 
 Booking website for an event equipment rental business, in production.
 

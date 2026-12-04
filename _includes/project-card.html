@@ -1,5 +1,6 @@
 {% include base_path %}
 <div class="proj">
+  {% if post.image %}<a class="proj__figure" href="{{ base_path }}{{ post.url }}"><img src="{{ base_path }}/images/{{ post.image }}" alt="{{ post.image_alt | default: post.title }}"></a>{% endif %}
   {% if post.kind %}<p class="proj__kind">{% if post.medal %}<mark>{{ post.kind }}</mark>{% else %}{{ post.kind }}{% endif %}</p>{% endif %}
   <h3><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></h3>
   {% if post.excerpt %}<p>{{ post.excerpt | strip_html }}</p>{% endif %}
