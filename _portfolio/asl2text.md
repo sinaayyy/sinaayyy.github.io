@@ -7,7 +7,11 @@ featured: true
 order: 3
 kind: "Kaggle silver medal"
 medal: true
+image: "portfolio/asl2text.svg"
+image_alt: "Pipeline: sign video, landmarks, preprocessing, Conformer, CTC decoding, text"
 ---
+
+![Pipeline: sign video, landmarks, preprocessing, Conformer, CTC decoding, text](/images/portfolio/asl2text.svg)
 
 Google Kaggle competition: **silver medal (top 4%)**.
 

@@ -7,7 +7,11 @@ featured: true
 order: 4
 kind: "Kaggle silver medal"
 medal: true
+image: "portfolio/nasdaq.svg"
+image_alt: "Pipeline: order book, features, purged cross-validation, five LightGBM models, averaging and post-processing"
 ---
+
+![Pipeline: order book, features, purged cross-validation, five LightGBM models, averaging and post-processing](/images/portfolio/nasdaq.svg)
 
 Optiver Kaggle competition: **silver medal (top 4%)**.
 

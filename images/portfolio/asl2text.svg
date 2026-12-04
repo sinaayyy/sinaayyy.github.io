@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">Pipeline of the ASL fingerspelling model: landmarks, preprocessing, Conformer, CTC decoding</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2b2d2c"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0d6a5d"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#ffffff"/>
+
+  <g font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="1.5" fill="#6a6f6c">
+    <text x="30" y="52">FROM VIDEO TO TEXT</text>
+    <text x="30" y="282">TRAINING AND EXPORT</text>
+    <text x="420" y="282">OUTPUT</text>
+  </g>
+
+  <g fill="#ffffff" stroke="#2b2d2c" stroke-width="1.4">
+    <rect x="30" y="70" width="155" height="64"/>
+    <rect x="225" y="70" width="155" height="64"/>
+    <rect x="420" y="70" width="155" height="64"/>
+    <rect x="420" y="300" width="155" height="64"/>
+    <rect x="615" y="300" width="155" height="64"/>
+  </g>
+  <g fill="#ffffff" stroke="#2b2d2c" stroke-width="1.4" stroke-dasharray="5 4">
+    <rect x="30" y="300" width="155" height="64"/>
+    <rect x="225" y="300" width="155" height="64"/>
+  </g>
+  <rect x="615" y="70" width="155" height="64" fill="#e8f2f0" stroke="#0d6a5d" stroke-width="1.8"/>
+
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#2b2d2c" text-anchor="middle">
+    <text x="107" y="99">Sign video</text>
+    <text x="302" y="99">Landmarks</text>
+    <text x="497" y="99">Preprocessing</text>
+    <text x="692" y="99" fill="#094a41" font-weight="bold">Conformer</text>
+    <text x="107" y="329">Training</text>
+    <text x="302" y="329">Export</text>
+    <text x="497" y="329">Text</text>
+    <text x="692" y="329">CTC decoding</text>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#6a6f6c" text-anchor="middle">
+    <text x="107" y="120">fingerspelling</text>
+    <text x="302" y="120">hands, lips, arms</text>
+    <text x="497" y="120">128 frames x 276</text>
+    <text x="692" y="120" fill="#0d6a5d">12 blocks, dim 256</text>
+    <text x="107" y="350">CTC loss, RAdam</text>
+    <text x="302" y="350">TFLite, on device</text>
+    <text x="497" y="350">decoded phrase</text>
+    <text x="692" y="350">59 characters</text>
+  </g>
+
+  <g fill="none" stroke="#2b2d2c" stroke-width="1.4" marker-end="url(#a)">
+    <path d="M185 102 H221"/>
+    <path d="M380 102 H416"/>
+    <path d="M575 102 H611"/>
+    <path d="M615 332 H579"/>
+  </g>
+  <g fill="none" stroke="#0d6a5d" stroke-width="1.6" marker-end="url(#b)">
+    <path d="M692 134 V296"/>
+  </g>
+
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#0d6a5d">
+    <text x="682" y="220" text-anchor="end">one prediction per frame</text>
+  </g>
+</svg>

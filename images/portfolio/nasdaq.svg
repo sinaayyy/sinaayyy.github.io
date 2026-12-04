@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">Pipeline of the NASDAQ closing-price model: features, purged cross-validation, five LightGBM models, post-processing</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2b2d2c"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0d6a5d"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#ffffff"/>
+
+  <g font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="1.5" fill="#6a6f6c">
+    <text x="30" y="52">TRAINING</text>
+    <text x="30" y="282">INFERENCE</text>
+  </g>
+
+  <g fill="#ffffff" stroke="#2b2d2c" stroke-width="1.4">
+    <rect x="30" y="70" width="155" height="64"/>
+    <rect x="225" y="70" width="155" height="64"/>
+    <rect x="420" y="70" width="155" height="64"/>
+    <rect x="30" y="300" width="155" height="64"/>
+    <rect x="225" y="300" width="155" height="64"/>
+    <rect x="420" y="300" width="155" height="64"/>
+    <rect x="615" y="300" width="155" height="64"/>
+  </g>
+  <rect x="615" y="70" width="155" height="64" fill="#e8f2f0" stroke="#0d6a5d" stroke-width="1.8"/>
+
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#2b2d2c" text-anchor="middle">
+    <text x="107" y="99">Order book</text>
+    <text x="302" y="99">Features</text>
+    <text x="497" y="99">Purged CV</text>
+    <text x="692" y="99" fill="#094a41" font-weight="bold">LightGBM x 5</text>
+    <text x="107" y="329">Live batch</text>
+    <text x="302" y="329">Same features</text>
+    <text x="497" y="329">Average</text>
+    <text x="692" y="329">Post-processing</text>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#6a6f6c" text-anchor="middle">
+    <text x="107" y="120">auction, last 10 min</text>
+    <text x="302" y="120">imbalances, lags</text>
+    <text x="497" y="120">5 folds by date</text>
+    <text x="692" y="120" fill="#0d6a5d">MAE objective</text>
+    <text x="107" y="350">every 10 seconds</text>
+    <text x="302" y="350">cache of recent rows</text>
+    <text x="497" y="350">of the 5 models</text>
+    <text x="692" y="350">zero-sum, clipping</text>
+  </g>
+
+  <g fill="none" stroke="#2b2d2c" stroke-width="1.4" marker-end="url(#a)">
+    <path d="M185 102 H221"/>
+    <path d="M380 102 H416"/>
+    <path d="M575 102 H611"/>
+    <path d="M185 332 H221"/>
+    <path d="M380 332 H416"/>
+    <path d="M575 332 H611"/>
+  </g>
+  <g fill="none" stroke="#0d6a5d" stroke-width="1.6" marker-end="url(#b)">
+    <path d="M692 134 V216 H497 V296"/>
+  </g>
+
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#0d6a5d">
+    <text x="594" y="208" text-anchor="middle">one model per fold</text>
+  </g>
+</svg>
