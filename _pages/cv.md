@@ -80,7 +80,7 @@ Industry Experience
 Competitions and Projects
 ======
 * **ASL video-to-text translation, Google Kaggle competition. Silver medal (top 4%).** Hand-motion detection with MediaPipe and a Conformer translation model. *TensorFlow, TFLite, OpenCV, CTC loss.*
-* **NASDAQ closing-price prediction, Optiver Kaggle competition. Silver medal (top 4%).** Team entry: feature engineering, hyperparameter tuning and ensembling on top of a public baseline. *LightGBM, Optuna, purged time-series cross-validation.*
+* **NASDAQ closing-price prediction, Optiver Kaggle competition. Silver medal (top 4%).** Team entry: feature engineering, hyperparameter tuning and ensembling on top of a public baseline. *LightGBM, purged time-series cross-validation.*
 
 See the [Portfolio](/portfolio/) page for code.
 

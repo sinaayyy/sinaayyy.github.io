@@ -5,10 +5,10 @@ collection: portfolio
 theme: "Software"
 order: 20
 image: "portfolio/cv-search.svg"
-image_alt: "Architecture: CVs go from S3 storage through ingestion into Weaviate, and a FastAPI service answers searches"
+image_alt: "New CVs are chunked, embedded and indexed in Weaviate; a search runs a hybrid query and returns the best matching CV"
 ---
 
-![Architecture: CVs go from S3 storage through ingestion into Weaviate, and a FastAPI service answers searches](/images/portfolio/cv-search.svg)
+![New CVs are chunked, embedded and indexed in Weaviate; a search runs a hybrid query and returns the best matching CV](/images/portfolio/cv-search.svg)
 
 Search engine over CVs, deployed in production.
 

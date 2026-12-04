@@ -1,66 +1,95 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
-  <title id="t">Pipeline of the ASL fingerspelling model: landmarks, preprocessing, Conformer, CTC decoding</title>
+  <title id="t">ASL fingerspelling model: hand landmarks per frame, a Conformer, and CTC decoding of per-frame letters into text</title>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#2b2d2c"/>
     </marker>
-    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#0d6a5d"/>
     </marker>
   </defs>
   <rect width="800" height="450" fill="#ffffff"/>
 
-  <g font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="1.5" fill="#6a6f6c">
-    <text x="30" y="52">FROM VIDEO TO TEXT</text>
-    <text x="30" y="282">TRAINING AND EXPORT</text>
-    <text x="420" y="282">OUTPUT</text>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="bold" fill="#2b2d2c">
+    <text x="28" y="50">Landmarks</text>
+    <text x="320" y="50">Conformer</text>
+    <text x="562" y="50">CTC decoding</text>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#6a6f6c">
+    <text x="28" y="68">hands, lips and arms</text>
+    <text x="320" y="68">12 blocks, 256 dimensions</text>
+    <text x="562" y="68">one letter per frame</text>
   </g>
 
-  <g fill="#ffffff" stroke="#2b2d2c" stroke-width="1.4">
-    <rect x="30" y="70" width="155" height="64"/>
-    <rect x="225" y="70" width="155" height="64"/>
-    <rect x="420" y="70" width="155" height="64"/>
-    <rect x="420" y="300" width="155" height="64"/>
-    <rect x="615" y="300" width="155" height="64"/>
+  <!-- Panel 1: a hand as 21 landmarks -->
+  <g fill="none" stroke="#2b2d2c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M140 300 L110 268 L90 242 L76 220 L64 202"/>
+    <path d="M140 300 L116 224 L108 184 L104 156 L101 132"/>
+    <path d="M140 218 L140 174 L140 142 L140 114"/>
+    <path d="M162 224 L168 186 L172 158 L175 136"/>
+    <path d="M140 300 L182 238 L194 208 L202 186 L208 168"/>
+    <path d="M116 224 L140 218 L162 224 L182 238"/>
   </g>
-  <g fill="#ffffff" stroke="#2b2d2c" stroke-width="1.4" stroke-dasharray="5 4">
-    <rect x="30" y="300" width="155" height="64"/>
-    <rect x="225" y="300" width="155" height="64"/>
-  </g>
-  <rect x="615" y="70" width="155" height="64" fill="#e8f2f0" stroke="#0d6a5d" stroke-width="1.8"/>
-
-  <g font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#2b2d2c" text-anchor="middle">
-    <text x="107" y="99">Sign video</text>
-    <text x="302" y="99">Landmarks</text>
-    <text x="497" y="99">Preprocessing</text>
-    <text x="692" y="99" fill="#094a41" font-weight="bold">Conformer</text>
-    <text x="107" y="329">Training</text>
-    <text x="302" y="329">Export</text>
-    <text x="497" y="329">Text</text>
-    <text x="692" y="329">CTC decoding</text>
+  <g fill="#0d6a5d">
+    <circle cx="140" cy="300" r="5"/>
+    <circle cx="110" cy="268" r="4"/><circle cx="90" cy="242" r="4"/><circle cx="76" cy="220" r="4"/><circle cx="64" cy="202" r="4"/>
+    <circle cx="116" cy="224" r="4"/><circle cx="108" cy="184" r="4"/><circle cx="104" cy="156" r="4"/><circle cx="101" cy="132" r="4"/>
+    <circle cx="140" cy="218" r="4"/><circle cx="140" cy="174" r="4"/><circle cx="140" cy="142" r="4"/><circle cx="140" cy="114" r="4"/>
+    <circle cx="162" cy="224" r="4"/><circle cx="168" cy="186" r="4"/><circle cx="172" cy="158" r="4"/><circle cx="175" cy="136" r="4"/>
+    <circle cx="182" cy="238" r="4"/><circle cx="194" cy="208" r="4"/><circle cx="202" cy="186" r="4"/><circle cx="208" cy="168" r="4"/>
   </g>
   <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#6a6f6c" text-anchor="middle">
-    <text x="107" y="120">fingerspelling</text>
-    <text x="302" y="120">hands, lips, arms</text>
-    <text x="497" y="120">128 frames x 276</text>
-    <text x="692" y="120" fill="#0d6a5d">12 blocks, dim 256</text>
-    <text x="107" y="350">CTC loss, RAdam</text>
-    <text x="302" y="350">TFLite, on device</text>
-    <text x="497" y="350">decoded phrase</text>
-    <text x="692" y="350">59 characters</text>
+    <text x="136" y="340">92 points per frame</text>
+    <text x="136" y="357">x 3 coordinates</text>
   </g>
 
-  <g fill="none" stroke="#2b2d2c" stroke-width="1.4" marker-end="url(#a)">
-    <path d="M185 102 H221"/>
-    <path d="M380 102 H416"/>
-    <path d="M575 102 H611"/>
-    <path d="M615 332 H579"/>
+  <path d="M236 206 H306" stroke="#2b2d2c" stroke-width="1.4" fill="none" marker-end="url(#ink)"/>
+
+  <!-- Panel 2: the frames, then the Conformer blocks -->
+  <g fill="#ebe8df" stroke="#2b2d2c" stroke-width="1">
+    <rect x="320" y="92" width="12" height="22"/><rect x="335" y="92" width="12" height="22"/><rect x="350" y="92" width="12" height="22"/>
+    <rect x="365" y="92" width="12" height="22"/><rect x="380" y="92" width="12" height="22"/><rect x="395" y="92" width="12" height="22"/>
+    <rect x="410" y="92" width="12" height="22"/><rect x="425" y="92" width="12" height="22"/><rect x="440" y="92" width="12" height="22"/>
+    <rect x="455" y="92" width="12" height="22"/><rect x="470" y="92" width="12" height="22"/><rect x="485" y="92" width="12" height="22"/>
   </g>
-  <g fill="none" stroke="#0d6a5d" stroke-width="1.6" marker-end="url(#b)">
-    <path d="M692 134 V296"/>
+  <text x="408" y="131" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#6a6f6c">128 frames</text>
+  <path d="M408 138 V152" stroke="#2b2d2c" stroke-width="1.4" fill="none" marker-end="url(#ink)"/>
+
+  <rect x="320" y="158" width="177" height="98" fill="#e8f2f0" stroke="#0d6a5d" stroke-width="1.8"/>
+  <g fill="#ffffff" stroke="#0d6a5d" stroke-width="1.2">
+    <rect x="334" y="172" width="149" height="28"/>
+    <rect x="334" y="214" width="149" height="28"/>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="13" fill="#094a41" text-anchor="middle">
+    <text x="408" y="191">convolution</text>
+    <text x="408" y="233">self-attention</text>
+  </g>
+  <text x="497" y="150" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="bold" fill="#094a41">x 12</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#6a6f6c" text-anchor="middle">
+    <text x="408" y="282">trained with a CTC loss</text>
+    <text x="408" y="299">exported to TFLite</text>
   </g>
 
+  <path d="M503 206 H552" stroke="#0d6a5d" stroke-width="1.6" fill="none" marker-end="url(#teal)"/>
+
+  <!-- Panel 3: one prediction per frame, then repeats merged and blanks dropped -->
+  <g fill="#ffffff" stroke="#2b2d2c" stroke-width="1.2">
+    <rect x="562" y="192" width="20" height="28"/><rect x="584" y="192" width="20" height="28"/><rect x="606" y="192" width="20" height="28"/>
+    <rect x="628" y="192" width="20" height="28"/><rect x="650" y="192" width="20" height="28"/><rect x="672" y="192" width="20" height="28"/>
+    <rect x="694" y="192" width="20" height="28"/><rect x="716" y="192" width="20" height="28"/><rect x="738" y="192" width="20" height="28"/>
+    <rect x="760" y="192" width="20" height="28"/>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="15" text-anchor="middle" fill="#2b2d2c">
+    <text x="572" y="211">h</text><text x="594" y="211">h</text><text x="616" y="211" fill="#b9b6ad">-</text>
+    <text x="638" y="211">e</text><text x="660" y="211" fill="#b9b6ad">-</text><text x="682" y="211">l</text>
+    <text x="704" y="211">l</text><text x="726" y="211" fill="#b9b6ad">-</text><text x="748" y="211">l</text>
+    <text x="770" y="211">o</text>
+  </g>
+  <path d="M640 228 V266" stroke="#0d6a5d" stroke-width="1.6" fill="none" marker-end="url(#teal)"/>
   <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#0d6a5d">
-    <text x="682" y="220" text-anchor="end">one prediction per frame</text>
+    <text x="652" y="243">merge repeats,</text>
+    <text x="652" y="259">drop blanks</text>
   </g>
+  <rect x="586" y="272" width="170" height="64" fill="#e8f2f0" stroke="#0d6a5d" stroke-width="1.8"/>
+  <text x="671" y="314" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="bold" fill="#094a41" letter-spacing="3">hello</text>
 </svg>

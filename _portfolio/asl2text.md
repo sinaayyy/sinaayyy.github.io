@@ -8,10 +8,10 @@ order: 3
 kind: "Kaggle silver medal"
 medal: true
 image: "portfolio/asl2text.svg"
-image_alt: "Pipeline: sign video, landmarks, preprocessing, Conformer, CTC decoding, text"
+image_alt: "Pipeline: hand landmarks per frame, a Conformer, then CTC decoding of per-frame letters into text"
 ---
 
-![Pipeline: sign video, landmarks, preprocessing, Conformer, CTC decoding, text](/images/portfolio/asl2text.svg)
+![Pipeline: hand landmarks per frame, a Conformer, then CTC decoding of per-frame letters into text](/images/portfolio/asl2text.svg)
 
 Google Kaggle competition: **silver medal (top 4%)**.
 
