@@ -7,7 +7,7 @@ author_profile: true
 
 {% include base_path %}
 
-<div class="cards cards--2">
+<div class="projs">
   {% assign featured = site.portfolio | where: "featured", true | sort: "order" %}
   {% for post in featured %}
     {% include project-card.html %}
