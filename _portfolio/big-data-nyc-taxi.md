@@ -1,10 +1,10 @@
 ---
-title: "Big Data — NYC Taxi Traffic"
-excerpt: "Large-scale analysis of NYC taxi traffic data using distributed computing."
+title: "Big Data: NYC Taxi Traffic"
+excerpt: "Analysis of NYC taxi traffic data with PySpark."
 collection: portfolio
 ---
 
-Large-scale analysis and processing of New York City taxi traffic data using distributed computing frameworks.
+Analysis of New York City taxi traffic data with PySpark.
 
 **Stack:** PySpark, Jupyter Notebook
 

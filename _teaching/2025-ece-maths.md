@@ -8,6 +8,6 @@ date: 2025-09-01
 location: "Paris, France"
 ---
 
-Mathematics course for preparatory-cycle students (first to third year) at ECE Paris.
+Mathematics for preparatory-cycle students (first to third year) at ECE Paris.
 
-Topics covered include analysis, linear algebra, probability, and calculus.
+Topics: analysis, linear algebra, probability.

@@ -8,6 +8,6 @@ date: 2025-09-01
 location: "Paris, France"
 ---
 
-Introduction to Artificial Intelligence course for engineering students at ECE Paris.
+Introduction to AI for engineering students at ECE Paris.
 
-Topics covered include supervised and unsupervised learning, neural networks, deep learning architectures, and practical applications of AI in industry.
+Topics: supervised and unsupervised learning, neural networks, deep learning.

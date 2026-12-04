@@ -8,6 +8,6 @@ date: 2025-09-01
 location: "Paris, France"
 ---
 
-MLOps course for MSc AI students at ECE Paris.
+MLOps for MSc AI students at ECE Paris, taught in English.
 
-Topics covered include model deployment, CI/CD pipelines for machine learning, containerization with Docker, monitoring, and best practices for production ML systems.
+Topics: model deployment, CI/CD, Docker, monitoring.

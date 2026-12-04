@@ -2,13 +2,13 @@
   "basics": {
     "name": "Yanis Bardes",
     "email": "yanis.bardes@gmail.com",
-    "phone": "+33 7 60 35 05 43",
+    "phone": "",
     "website": "https://sinaayyy.github.io",
     "summary": "PhD candidate in Artificial Intelligence at Université Paris-Saclay (LISV laboratory), in a CIFRE industrial doctorate with Alten Labs. Research on federated object detection for UAVs under hardware constraints, applied to real-time waste detection. Lecturer at ECE Paris (AI, MLOps, Mathematics) and ESIEE Paris (Big Data, Full-Stack Data Applications).",
     "location": {
       "address": "",
-      "postalCode": "93160",
-      "city": "Noisy-Le-Grand",
+      "postalCode": "",
+      "city": "",
       "countryCode": "FR",
       "region": "Ile-de-France"
     },
@@ -86,9 +86,9 @@
       "website": "",
       "startDate": "2023-10-01",
       "endDate": "2024-04-01",
-      "summary": "Generative AI: Multi-Modal Retrieval Augmented Generation (RAG) — patented. Document structuring by AI. CI/CD deployments on Azure DevOps.",
+      "summary": "Generative AI: Multi-Modal Retrieval Augmented Generation (RAG), patented. Document structuring by AI. CI/CD deployments on Azure DevOps.",
       "highlights": [
-        "Multi-Modal RAG pipeline (LLM, embedding model, vector database, inference engine) — patented",
+        "Multi-Modal RAG pipeline (LLM, embedding model, vector database, inference engine), patented",
         "Synthetic question/answer data generation",
         "AI document structuring via OCR and LLM",
         "Parallelization of OCR and structuring pipelines",

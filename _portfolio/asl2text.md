@@ -1,14 +1,12 @@
 ---
 title: "ASL to Text Video Translation"
-excerpt: "Kaggle competition by Google — top 4%. Sign language video transcription to text."
+excerpt: "Google Kaggle competition, silver medal (top 4%). Sign language video to text."
 collection: portfolio
 ---
 
-Kaggle competition by Google — **top 4%**.
+Google Kaggle competition: **silver medal (top 4%)**.
 
-Model to transcribe American Sign Language (ASL) from video to text. Hand position detection followed by text translation.
-
-**Approach:** Image processing and data augmentation, MediaPipe for hand movement detection, then a Conformer model (convolution + attention mechanism).
+Transcribes American Sign Language videos to text: hand detection with MediaPipe, then a Conformer model (convolution + attention).
 
 **Stack:** TensorFlow, TFLite, OpenCV, MediaPipe, Transformers, Conformers, CNN, CTCLoss, AdamW
 

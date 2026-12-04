@@ -1,15 +1,15 @@
 ---
 title: "NASDAQ Closing Price Prediction"
-excerpt: "Kaggle silver medal — top 4%. Time series model for predicting NASDAQ closing price."
+excerpt: "Optiver Kaggle competition, silver medal (top 4%). Time-series model for NASDAQ closing prices."
 collection: portfolio
 ---
 
-Kaggle competition — **silver medal, top 4%**.
+Optiver Kaggle competition: **silver medal (top 4%)**.
 
-Development of a time series model to predict the closing price of the NASDAQ stock index.
+Time-series model predicting NASDAQ closing prices.
 
-**Approach:** Ensemble of deep learning and gradient boosting models with cross-validation.
+**Approach:** team entry with feature engineering, hyperparameter tuning and ensembling on top of a public baseline.
 
-**Stack:** PyTorch, LightGBM, k-Fold
+**Stack:** LightGBM, Optuna, purged time-series cross-validation
 
 [View on GitHub](https://github.com/sinaayyy/Nasdaq-price-cloture-regression-)

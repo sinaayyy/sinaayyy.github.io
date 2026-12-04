@@ -1,10 +1,10 @@
 ---
 title: "Federated Learning for Image Classification"
-excerpt: "Federated learning applied to image classification tasks."
+excerpt: "Federated learning for image classification."
 collection: portfolio
 ---
 
-Application of federated learning for image classification tasks. Related to PhD research on federated learning for UAV perception.
+Federated learning for image classification, related to my PhD work.
 
 **Stack:** Python, PyTorch, Jupyter Notebook
 

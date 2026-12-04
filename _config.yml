@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Yanis Bardes"
 title_separator          : "-"
 name                     : &name "Yanis Bardes"
-description              : &description "Yanis Bardes's academic page - PhD candidate in AI at Université Paris-Saclay and Alten Labs"
+description              : &description "Yanis Bardes, PhD candidate in AI at Université Paris-Saclay and Alten Labs"
 url                      : https://sinaayyy.github.io
 baseurl                  : ""
 repository               : "sinaayyy/sinaayyy.github.io"
@@ -22,12 +22,12 @@ repository               : "sinaayyy/sinaayyy.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : "profile.jpg"
   name             : "Yanis Bardes"
   pronouns         : # example: "she/her"
-  bio              : "PhD candidate in AI (Université Paris-Saclay, LISV & Alten Labs). Semi-supervised federated learning for object detection on UAVs."
+  bio              : "PhD candidate in AI. Semi-supervised federated learning for object detection on UAVs."
   location         : "Ile-de-France, France"
-  employer         : "Alten Labs / Université Paris-Saclay"
+  employer         : "Paris-Saclay / Alten Labs"
   uri              : # URL
   email            : "yanis.bardes@gmail.com"
 
@@ -126,7 +126,7 @@ staticman:
       options:
         format           : "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
 atom_feed:
-  hide                   : false     # change to true to hide the RSS feed in the footer
+  hide                   : true      # change to true to hide the RSS feed in the footer
   path                   : # blank (default) uses feed.xml
 
 
@@ -144,8 +144,8 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 : "profile.png" # Social media default site image
-og_description           : "Yanis Bardes, PhD researcher in AI at Université Paris-Saclay (LISV) and Alten Labs: semi-supervised and federated learning for object detection on UAVs."
+og_image                 : "profile.jpg" # Social media default site image
+og_description           : "PhD researcher in AI at Université Paris-Saclay (LISV) and Alten Labs. Semi-supervised federated learning for object detection on UAVs."
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:

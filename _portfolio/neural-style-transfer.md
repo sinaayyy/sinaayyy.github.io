@@ -1,10 +1,10 @@
 ---
 title: "Neural Style Transfer"
-excerpt: "Transfer the artistic style of one image onto another using deep learning."
+excerpt: "Applying the artistic style of one image to another."
 collection: portfolio
 ---
 
-Implementation of neural style transfer — transferring the artistic style of a source image onto a target image.
+Neural style transfer: applying the artistic style of one image to another.
 
 **Stack:** Python, PyTorch, Jupyter Notebook
 

@@ -1,12 +1,12 @@
 ---
 title: "Real-time CV Search Platform"
-excerpt: "Production platform for real-time CV search based on semantic retrieval."
+excerpt: "Real-time semantic search over CVs, in production."
 collection: portfolio
 ---
 
-Production deployment of a real-time CV search platform based on semantic retrieval.
+Real-time semantic search over CVs, deployed in production.
 
-**Approach:** ETL pipeline ingesting CVs into a vector database, semantic search via embeddings, monitoring with Grafana.
+**Approach:** an ETL pipeline loads CVs into a vector database, search uses embeddings, Grafana handles monitoring.
 
 **Stack:** Redis, Docker, Weaviate, ETL, Grafana, Kubernetes, Amazon S3
 
