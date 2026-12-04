@@ -28,22 +28,83 @@ layout: default
       for (i = 0; i < blocks.length; i++) { observer.observe(blocks[i]); }
     }
 
-    /* Confidence score of the box around the photo: counts up once, like a detector settling. */
-    var score = document.querySelector('[data-count]');
-    if (score && !calm) {
-      var target = parseFloat(score.getAttribute('data-count'));
-      var from = 0.5;
-      var duration = 900;
+    /* Photo frame: the unit ball of the p-norm, from p = infinity (a square) down to p = 2 (a disc).
+       Points are (sgn(cos t) |cos t|^s, sgn(sin t) |sin t|^s) with s = 2 / p. */
+    var figure = document.querySelector('.lpball');
+    var photo = figure ? figure.querySelector('img') : null;
+    var label = figure ? figure.querySelector('[data-lp]') : null;
+    if (!figure || !photo || !document.createElementNS || !window.requestAnimationFrame) { return; }
+
+    var NS = 'http://www.w3.org/2000/svg';
+    var sgn = function (v) { return v > 0 ? 1 : (v < 0 ? -1 : 0); };
+    var ball = function (radius, s) {
+      var n = 240;
+      var d = '';
+      var k, t, c, w;
+      for (k = 0; k < n; k++) {
+        t = (k / n) * 2 * Math.PI;
+        c = Math.cos(t);
+        w = Math.sin(t);
+        d += (k ? 'L' : 'M') + (radius * sgn(c) * Math.pow(Math.abs(c), s)).toFixed(2) + ' ' + (radius * sgn(w) * Math.pow(Math.abs(w), s)).toFixed(2);
+      }
+      return d + 'Z';
+    };
+
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '-112 -112 224 224');
+    svg.setAttribute('class', 'lpball__svg');
+    svg.setAttribute('aria-hidden', 'true');
+    var clip = document.createElementNS(NS, 'clipPath');
+    clip.setAttribute('id', 'lpball-clip');
+    var clipShape = document.createElementNS(NS, 'path');
+    clip.appendChild(clipShape);
+    var picture = document.createElementNS(NS, 'image');
+    picture.setAttribute('href', photo.currentSrc || photo.src);
+    picture.setAttribute('x', '-100');
+    picture.setAttribute('y', '-100');
+    picture.setAttribute('width', '200');
+    picture.setAttribute('height', '200');
+    picture.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    picture.setAttribute('clip-path', 'url(#lpball-clip)');
+    var ring = document.createElementNS(NS, 'path');
+    ring.setAttribute('class', 'lpball__ring');
+    svg.appendChild(clip);
+    svg.appendChild(picture);
+    svg.appendChild(ring);
+
+    var current = 0;
+    var frame = null;
+    var draw = function (s) {
+      var p = s > 0 ? 2 / s : Infinity;
+      current = s;
+      clipShape.setAttribute('d', ball(100, s));
+      ring.setAttribute('d', ball(109, s));
+      if (label) {
+        label.textContent = p > 99 ? '∞' : (p >= 10 ? String(Math.round(p)) : (Math.abs(p - Math.round(p)) < 0.05 ? String(Math.round(p)) : p.toFixed(1)));
+      }
+    };
+    var morph = function (target, duration) {
+      var from = current;
       var start = null;
-      score.textContent = from.toFixed(2);
+      if (frame) { window.cancelAnimationFrame(frame); }
       var step = function (now) {
         if (start === null) { start = now; }
-        var t = Math.min((now - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - t, 3);
-        score.textContent = (from + (target - from) * eased).toFixed(2);
-        if (t < 1) { window.requestAnimationFrame(step); }
+        var u = Math.min((now - start) / duration, 1);
+        var eased = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        draw(from + (target - from) * eased);
+        if (u < 1) { frame = window.requestAnimationFrame(step); }
       };
-      window.setTimeout(function () { window.requestAnimationFrame(step); }, 900);
+      frame = window.requestAnimationFrame(step);
+    };
+
+    draw(calm ? 1 : 0);
+    figure.insertBefore(svg, figure.firstChild);
+    figure.classList.add('lpball--live');
+
+    if (!calm) {
+      window.setTimeout(function () { morph(1, 1700); }, 700);
+      figure.addEventListener('mouseenter', function () { morph(0.5, 450); });
+      figure.addEventListener('mouseleave', function () { morph(1, 450); });
     }
   })();
 </script>

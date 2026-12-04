@@ -2,6 +2,7 @@
 title: "ASL to Text Video Translation"
 excerpt: "Google Kaggle competition, silver medal (top 4%). Sign language video to text."
 collection: portfolio
+theme: "Challenges"
 featured: true
 order: 3
 kind: "Kaggle silver medal"

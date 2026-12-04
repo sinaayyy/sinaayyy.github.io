@@ -8,8 +8,6 @@
   --accent-strong: #094a41;
   --rule: #dedbd2;
   --muted: #6a6f6c;
-  --box: #e9c400;
-  --box-ink: #1c1a10;
   --marker: #fbe98a;
   --marker-ink: #3d3300;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -26,8 +24,6 @@ html[data-theme="dark"] {
   --accent-strong: #b0e8dc;
   --rule: rgba(255, 255, 255, 0.16);
   --muted: #a9b0ad;
-  --box: #f0cf1f;
-  --box-ink: #1c1a10;
   --marker: rgba(240, 207, 31, 0.28);
   --marker-ink: #f6e9a6;
   --global-bg-color: #2b2d2c;
@@ -60,28 +56,55 @@ html[data-theme="dark"] {
   text-decoration: underline;
 }
 
-/* Bounding-box frame, as drawn by an object detector */
+/* Photo frame: unit ball of the p-norm (see _layouts/home.html) */
 
-.detbox {
+.lpball {
   position: relative;
   margin: 0;
-  outline: 2px solid var(--box);
-  outline-offset: 5px;
 }
 
-.detbox__label {
+.lpball img {
+  border-radius: 50%;
+  outline: 1px solid var(--global-text-color);
+  outline-offset: 6px;
+}
+
+.lpball--live img {
+  opacity: 0;
+  outline: 0;
+}
+
+.lpball__svg {
   position: absolute;
-  top: -7px;
-  left: -7px;
-  transform: translateY(-100%);
-  padding: 0.1em 0.5em;
-  background: var(--box);
-  color: var(--box-ink);
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  line-height: 1.5;
+  top: -6%;
+  left: -6%;
+  width: 112%;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+.lpball__ring {
+  fill: none;
+  stroke: var(--global-text-color);
+  stroke-width: 1.1;
+  opacity: 0.8;
+}
+
+.lpball__caption {
+  display: block;
+  width: 100%;
+  margin: 1.1rem 0 0;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  font-style: italic;
+  text-align: center;
   white-space: nowrap;
+}
+
+.lpball__caption sub {
+  font-size: 0.72em;
+  font-style: normal;
 }
 
 /* --------------------------------------------------------------------------
@@ -122,7 +145,7 @@ html[data-theme="dark"] {
 
 .hero__photo {
   width: 170px;
-  margin-top: 1.4rem;
+  margin-top: 0.6rem;
 }
 
 .hero__photo img {
@@ -430,34 +453,6 @@ html[data-theme="dark"] {
    Motion: short and quiet, off when the visitor prefers reduced motion
    -------------------------------------------------------------------------- */
 
-@keyframes detbox-lock {
-  from {
-    outline-color: transparent;
-    outline-offset: 22px;
-  }
-  to {
-    outline-color: var(--box);
-    outline-offset: 5px;
-  }
-}
-
-@keyframes detbox-label {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.hero .detbox {
-  animation: detbox-lock 0.55s 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.hero .detbox__label {
-  animation: detbox-label 0.25s 1s both;
-}
-
 .js .reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -470,13 +465,13 @@ html[data-theme="dark"] {
 }
 
 .pub__figure {
-  outline: 2px solid transparent;
+  outline: 1px solid transparent;
   outline-offset: 10px;
   transition: outline-color 0.2s, outline-offset 0.2s;
 }
 
 .pub__figure:hover {
-  outline-color: var(--box);
+  outline-color: var(--global-text-color);
   outline-offset: 4px;
 }
 
@@ -485,15 +480,10 @@ html[data-theme="dark"] {
 }
 
 .themes > div:hover h3 {
-  border-top-color: var(--box);
+  border-top-color: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero .detbox,
-  .hero .detbox__label {
-    animation: none;
-  }
-
   .js .reveal {
     opacity: 1;
     transform: none;
@@ -541,4 +531,11 @@ html[data-theme="dark"] {
     grid-template-columns: 1fr;
     gap: 0.1rem;
   }
+}
+
+/* Portfolio page: theme label followed by its grid */
+
+.pubs__label + .projs {
+  margin-top: 0.9rem;
+  margin-bottom: 0.6rem;
 }

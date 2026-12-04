@@ -2,6 +2,7 @@
 title: "Moment: Event Equipment Rental Website"
 excerpt: "Online booking site for event equipment rental, in production at moment-location.fr."
 collection: portfolio
+theme: "Products"
 featured: true
 order: 1
 kind: "Website"

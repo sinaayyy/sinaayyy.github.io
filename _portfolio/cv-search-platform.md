@@ -2,6 +2,8 @@
 title: "Real-time CV Search Platform"
 excerpt: "Real-time semantic search over CVs, in production."
 collection: portfolio
+theme: "Software"
+order: 20
 ---
 
 Real-time semantic search over CVs, deployed in production.
