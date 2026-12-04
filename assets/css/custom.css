@@ -43,9 +43,10 @@
   text-decoration: underline;
 }
 
-/* Photo frame: unit ball of the p-norm (see _layouts/home.html) */
+/* Photo frame: unit ball of the p-norm (script in _includes/footer/custom.html) */
 
 .lpball {
+  display: block;
   position: relative;
   margin: 0;
 }
@@ -596,51 +597,42 @@
 }
 
 /* --------------------------------------------------------------------------
-   Norm switch: round shapes under the 2-norm, square ones under the infinity norm
-   -------------------------------------------------------------------------- */
-
-#norm-toggle a {
-  font-family: var(--serif);
-  font-style: italic;
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-}
-
-#norm-toggle sub {
-  display: inline-block;
-  min-width: 0.9em;
-  font-style: normal;
-  font-size: 0.7em;
-}
-
-.author__avatar img,
-.timeline__logos img,
-.lpball img {
-  transition: border-radius 0.5s ease;
-}
-
-html[data-norm="inf"] .author__avatar img,
-html[data-norm="inf"] .lpball img {
-  border-radius: 0;
-}
-
-html[data-norm="inf"] .timeline__logos img {
-  border-radius: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .author__avatar img,
-  .timeline__logos img,
-  .lpball img {
-    transition: none;
-  }
-}
-
-/* --------------------------------------------------------------------------
    Header links jump to the sections of the home page
    -------------------------------------------------------------------------- */
 
 html {
   scroll-padding-top: 5.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar photo: same p-norm frame as on the home page
+   -------------------------------------------------------------------------- */
+
+.author__avatar .lpball {
+  width: 100%;
+  max-width: 160px;
+}
+
+.author__avatar .lpball img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+}
+
+.author__avatar .lpball__caption {
+  display: none;
+}
+
+@media (min-width: 925px) {
+  .author__avatar .lpball {
+    margin: 0.7rem 0 0 0.7rem;
+  }
+
+  .author__avatar .lpball__caption {
+    display: block;
+    margin-top: 0.9rem;
+    font-size: 0.8rem;
+  }
 }

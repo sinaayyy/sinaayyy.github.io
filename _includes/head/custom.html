@@ -20,7 +20,5 @@
 <!-- Light theme only: no toggle, and the system or a previously saved dark setting is ignored -->
 <script>try { localStorage.setItem('theme', 'light'); } catch (e) {} document.documentElement.removeAttribute('data-theme');</script>
 
-<!-- Chosen norm (2 or infinity): set before the page paints so shapes do not jump -->
-<script>try { if (localStorage.getItem('norm') === 'inf') { document.documentElement.setAttribute('data-norm', 'inf'); } } catch (e) {}</script>
 
 <!-- end custom head snippets -->

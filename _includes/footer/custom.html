@@ -1,29 +1,118 @@
 <!-- start custom footer snippets -->
 
-<!-- Norm switch: the 2-norm draws round shapes, the infinity norm square ones -->
+<!-- Photo frame: the unit ball of the p-norm. p = 1 is a diamond, p = 2 a disc, p = infinity a square.
+     Points are (sgn(cos t) |cos t|^s, sgn(sin t) |sin t|^s) with s = 2 / p. -->
 <script>
   (function () {
-    var root = document.documentElement;
-    var button = document.querySelector('#norm-toggle a');
-    if (!button) { return; }
-    var show = function (norm) {
-      var sub = button.querySelector('sub');
-      if (sub) { sub.textContent = norm === 'inf' ? '\u221E' : '2'; }
-      button.setAttribute('aria-pressed', norm === 'inf' ? 'true' : 'false');
+    var figures = document.querySelectorAll('.lpball');
+    if (!figures.length || !document.createElementNS || !window.requestAnimationFrame) { return; }
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var NS = 'http://www.w3.org/2000/svg';
+    var sgn = function (v) { return v > 0 ? 1 : (v < 0 ? -1 : 0); };
+    var ball = function (radius, s) {
+      var n = 240;
+      var d = '';
+      var k, t, c, w;
+      for (k = 0; k < n; k++) {
+        t = (k / n) * 2 * Math.PI;
+        c = Math.cos(t);
+        w = Math.sin(t);
+        d += (k ? 'L' : 'M') + (radius * sgn(c) * Math.pow(Math.abs(c), s)).toFixed(2) + ' ' + (radius * sgn(w) * Math.pow(Math.abs(w), s)).toFixed(2);
+      }
+      return d + 'Z';
     };
-    var current = function () { return root.getAttribute('data-norm') === 'inf' ? 'inf' : '2'; };
-    var toggle = function () {
-      var norm = current() === 'inf' ? '2' : 'inf';
-      if (norm === 'inf') { root.setAttribute('data-norm', 'inf'); } else { root.removeAttribute('data-norm'); }
-      try { localStorage.setItem('norm', norm); } catch (e) {}
-      show(norm);
-      document.dispatchEvent(new CustomEvent('normchange', { detail: norm }));
+    var make = function (name, attributes) {
+      var node = document.createElementNS(NS, name);
+      var key;
+      for (key in attributes) { node.setAttribute(key, attributes[key]); }
+      return node;
     };
-    show(current());
-    button.addEventListener('click', toggle);
-    button.addEventListener('keydown', function (event) {
-      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); }
-    });
+
+    var setup = function (figure, index) {
+      var photo = figure.querySelector('img');
+      var label = figure.querySelector('[data-lp]');
+      if (!photo) { return; }
+      var clipId = 'lpball-clip-' + index;
+      var svg = make('svg', { viewBox: '-112 -112 224 224', 'class': 'lpball__svg', 'aria-hidden': 'true' });
+      var clip = make('clipPath', { id: clipId });
+      var clipShape = make('path', {});
+      var picture = make('image', { href: photo.currentSrc || photo.src, x: '-100', y: '-100', width: '200', height: '200', preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#' + clipId + ')' });
+      var ring = make('path', { 'class': 'lpball__ring' });
+      var hit = make('circle', { r: '109', 'class': 'lpball__hit' });
+      clip.appendChild(clipShape);
+      svg.appendChild(clip);
+      svg.appendChild(picture);
+      svg.appendChild(ring);
+      svg.appendChild(hit);
+
+      var current = 1;
+      var goal = 1;
+      var chasing = null;
+      var ready = false;
+      var timers = [];
+      var draw = function (s) {
+        var p = s > 0.02 ? 2 / s : Infinity;
+        current = s;
+        clipShape.setAttribute('d', ball(100, s));
+        ring.setAttribute('d', ball(109, s));
+        if (label) {
+          label.textContent = p > 99 ? '\u221E' : (Math.abs(p - Math.round(p)) < 0.05 || p >= 10 ? String(Math.round(p)) : p.toFixed(1));
+        }
+      };
+      var chase = function () {
+        var gap = goal - current;
+        if (Math.abs(gap) < 0.004) {
+          draw(goal);
+          chasing = null;
+          return;
+        }
+        draw(current + gap * 0.16);
+        chasing = window.requestAnimationFrame(chase);
+      };
+      var aim = function (s) {
+        goal = s;
+        if (!chasing) { chasing = window.requestAnimationFrame(chase); }
+      };
+      var forget = function () {
+        while (timers.length) { window.clearTimeout(timers.pop()); }
+      };
+      /* The whole family once: disc, diamond (p = 1), back through the disc to the square (p = infinity), disc again. */
+      var play = function () {
+        forget();
+        aim(2);
+        timers.push(window.setTimeout(function () { aim(0); }, 800));
+        timers.push(window.setTimeout(function () { aim(1); }, 1800));
+      };
+
+      draw(1);
+      figure.insertBefore(svg, figure.firstChild);
+      figure.classList.add('lpball--live');
+      if (calm) { return; }
+
+      window.setTimeout(play, 600);
+      window.setTimeout(function () { ready = true; }, 3200);
+      /* With a mouse, p follows the pointer across the photo: diamond on the left, disc in the middle, square on the right. */
+      hit.addEventListener('pointermove', function (event) {
+        if (!ready || event.pointerType === 'touch') { return; }
+        var box = hit.getBoundingClientRect();
+        var x = (event.clientX - (box.left + box.width / 2)) / (box.width / 2);
+        forget();
+        aim(1 - Math.max(-1, Math.min(1, x)));
+      });
+      hit.addEventListener('pointerleave', function (event) {
+        if (!ready || event.pointerType === 'touch') { return; }
+        forget();
+        aim(1);
+      });
+      /* On a touch screen a finger scrolls the page, so a tap replays the family instead. */
+      hit.addEventListener('pointerup', function (event) {
+        if (!ready || event.pointerType !== 'touch') { return; }
+        play();
+      });
+    };
+
+    var i;
+    for (i = 0; i < figures.length; i++) { setup(figures[i], i); }
   })();
 </script>
 
