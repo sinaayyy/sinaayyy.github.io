@@ -90,7 +90,7 @@ html[data-theme="dark"] {
   fill: transparent;
   pointer-events: all;
   cursor: crosshair;
-  touch-action: none;
+  touch-action: manipulation;
 }
 
 .lpball__ring {

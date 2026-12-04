@@ -122,7 +122,7 @@ layout: default
         chasing = window.requestAnimationFrame(chase);
       };
       var follow = function (event) {
-        if (!ready) { return; }
+        if (!ready || event.pointerType === 'touch') { return; }
         var box = hit.getBoundingClientRect();
         var dx = event.clientX - (box.left + box.width / 2);
         var dy = event.clientY - (box.top + box.height / 2);
@@ -136,12 +136,26 @@ layout: default
         goal = 1;
         if (!chasing) { chasing = window.requestAnimationFrame(chase); }
       };
+      /* On a touch screen a finger scrolls the page, so a tap plays the morph once instead:
+         towards the square, then back to the disc. */
+      var tapTimer = null;
+      var tap = function (event) {
+        if (!ready || event.pointerType !== 'touch') { return; }
+        if (frame) { window.cancelAnimationFrame(frame); frame = null; }
+        if (tapTimer) { window.clearTimeout(tapTimer); }
+        goal = 0.12;
+        if (!chasing) { chasing = window.requestAnimationFrame(chase); }
+        tapTimer = window.setTimeout(function () {
+          goal = 1;
+          if (!chasing) { chasing = window.requestAnimationFrame(chase); }
+        }, 1100);
+      };
       window.setTimeout(function () { morph(1, 1700); }, 700);
       window.setTimeout(function () { ready = true; }, 2500);
       hit.addEventListener('pointermove', follow);
       hit.addEventListener('pointerdown', follow);
-      hit.addEventListener('pointerleave', release);
-      hit.addEventListener('pointercancel', release);
+      hit.addEventListener('pointerleave', function (event) { if (event.pointerType !== 'touch') { release(); } });
+      hit.addEventListener('pointerup', tap);
     }
   })();
 </script>

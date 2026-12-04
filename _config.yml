@@ -144,7 +144,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 : "profile.jpg" # Social media default site image
+og_image                 : "og-card.png" # Link preview card (1200x630, no photo)
 og_description           : "PhD researcher in AI at Université Paris-Saclay (LISV) and Alten Labs. Semi-supervised federated learning for object detection on UAVs."
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
