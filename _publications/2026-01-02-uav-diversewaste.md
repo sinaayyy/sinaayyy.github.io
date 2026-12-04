@@ -8,7 +8,13 @@ excerpt: 'A 30,387-image resource built from 24 third-party datasets and an Unre
 date: 2026-01-02
 authors: 'Y. Bardes, A. Tounsi, H. Soubra, Z. Noumir, A. Ramdane-Chérif'
 venue: 'Neural Computing and Applications (NCA, Springer)'
+image: 'pubs/diversewaste.jpg'
+image_alt: 'Simulated drone flight with depth, segmentation and RGB camera views'
 ---
+
+![Simulated drone flight with depth, segmentation and RGB camera views](/images/pubs/diversewaste.jpg)
+
+*Simulated acquisition: the drone camera records depth, segmentation and RGB streams.*
 
 **Authors:** Y. Bardes, A. Tounsi, H. Soubra, Z. Noumir, A. Ramdane-Chérif.
 

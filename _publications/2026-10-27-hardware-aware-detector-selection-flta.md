@@ -13,7 +13,13 @@ links:
     url: 'https://flta-conference.org/flta-2026/index.php'
 venue: 'IEEE International Conference on Federated Learning Technologies and Applications (FLTA 2026), Paris'
 citation: 'Y. Bardes, O. El Alaoui El Ismaili, H. Soubra, Z. Noumir, A. Ramdane-Chérif. &quot;Hardware-Aware Detector Selection for Federated UAV Waste Monitoring.&quot; <i>IEEE FLTA 2026</i>, Paris.'
+image: 'pubs/flta.png'
+image_alt: 'Embeddability index against detection accuracy for 17 detectors, with one Pareto front per family'
 ---
+
+![Embeddability index against detection accuracy for 17 detectors, with one Pareto front per family](/images/pubs/flta.png)
+
+*Embeddability index against detection accuracy on the source data, with one Pareto front per detector family.*
 
 **Authors:** Y. Bardes, O. El Alaoui El Ismaili, H. Soubra, Z. Noumir, A. Ramdane-Chérif.
 

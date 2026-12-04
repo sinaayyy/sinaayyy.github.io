@@ -1,5 +1,5 @@
 {% include base_path %}
-<article class="pub{% if post.image %} pub--figure{% endif %}">
+<article class="pub{% if post.image %}{% if post.image_wide %} pub--wide{% else %} pub--figure{% endif %}{% endif %}">
   {% if post.image %}<a class="pub__figure" href="{{ base_path }}{{ post.url }}"><img src="{{ base_path }}/images/{{ post.image }}" alt="{{ post.image_alt | default: 'Main figure of the paper' }}" loading="lazy"></a>{% endif %}
   <div class="pub__body">
     {% unless post.status %}<p class="pub__tag">{{ post.badge | default: post.venue }}{% if post.highlight %}<mark>{{ post.highlight }}</mark>{% endif %}</p>{% endunless %}

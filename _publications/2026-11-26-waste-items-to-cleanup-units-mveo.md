@@ -9,7 +9,14 @@ badge: 'BMVC 2026 Workshop'
 authors: 'Y. Bardes, H. Soubra, Z. Noumir, A. Ramdane-Chérif'
 venue: 'British Machine Vision Conference (BMVC 2026), MVEO Workshop, Lancaster'
 citation: 'Y. Bardes, H. Soubra, Z. Noumir, A. Ramdane-Chérif. &quot;From Waste Items to Cleanup Units: Harmonizing Instance Granularity with Geometry and Visual Context.&quot; <i>BMVC 2026, MVEO Workshop</i>, Lancaster.'
+image: 'pubs/mveo.jpg'
+image_alt: 'Four waste scenes with item-level boxes in dashed red and cleanup-unit boxes in green'
+image_wide: true
 ---
+
+![Four waste scenes with item-level boxes in dashed red and cleanup-unit boxes in green](/images/pubs/mveo.jpg)
+
+*The same kind of scene is annotated as single items (dashed red) or as one accumulation (green), depending on the dataset.*
 
 **Authors:** Y. Bardes, H. Soubra, Z. Noumir, A. Ramdane-Chérif.
 

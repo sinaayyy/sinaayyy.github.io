@@ -12,7 +12,13 @@ links:
     url: 'https://www.techrxiv.org/users/925495/articles/1300160-federated-learning-for-uav-perception-task-a-survey'
 venue: 'IEEE Transactions on Intelligent Vehicles (T-IV)'
 paperurl: 'https://www.techrxiv.org/users/925495/articles/1300160-federated-learning-for-uav-perception-task-a-survey'
+image: 'pubs/survey.png'
+image_alt: 'Drones over urban, rural and natural areas train local models that a server aggregates'
 ---
+
+![Drones over urban, rural and natural areas train local models that a server aggregates](/images/pubs/survey.png)
+
+*Federated learning with drones over different areas: each drone trains locally and the server aggregates the models.*
 
 **Authors:** Y. Bardes, H. Soubra, Z. Noumir, A. Ramdane-Chérif.
 
