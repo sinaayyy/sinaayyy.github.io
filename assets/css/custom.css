@@ -500,14 +500,13 @@ html[data-theme="dark"] {
 }
 
 .pub__figure {
-  outline: 1px solid transparent;
-  outline-offset: 10px;
-  transition: outline-color 0.2s, outline-offset 0.2s;
+  outline: 0;
+  transition: border-color 0.15s;
 }
 
-.pub__figure:hover {
-  outline-color: var(--global-text-color);
-  outline-offset: 4px;
+.pub__figure:hover,
+.pub__figure:focus-visible {
+  border-color: var(--global-text-color);
 }
 
 .themes h3 {
