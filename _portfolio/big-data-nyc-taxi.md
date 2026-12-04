@@ -3,7 +3,7 @@ title: "Big Data: NYC Taxi Traffic"
 excerpt: "Analysis of NYC taxi traffic data with PySpark."
 collection: portfolio
 theme: "Software"
-order: 22
+order: 19
 image: "portfolio/nyc-taxi.jpg"
 image_alt: "Heat map of taxi pickups in New York City, concentrated on Manhattan"
 ---
