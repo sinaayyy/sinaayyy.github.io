@@ -45,9 +45,11 @@
       svg.appendChild(ring);
       svg.appendChild(hit);
 
-      var current = 1;
+      var current = 0;
       var goal = 1;
+      var rate = 0.16;
       var chasing = null;
+      var gliding = null;
       var ready = false;
       var timers = [];
       var draw = function (s) {
@@ -66,48 +68,68 @@
           chasing = null;
           return;
         }
-        draw(current + gap * 0.16);
+        draw(current + gap * rate);
         chasing = window.requestAnimationFrame(chase);
       };
       var aim = function (s) {
+        if (gliding) { window.cancelAnimationFrame(gliding); gliding = null; }
         goal = s;
         if (!chasing) { chasing = window.requestAnimationFrame(chase); }
+      };
+      /* A slow, eased move to a shape in a given time (used for the opening). */
+      var glide = function (target, duration) {
+        var from = current;
+        var start = null;
+        var step = function (now) {
+          if (start === null) { start = now; }
+          var u = Math.min((now - start) / duration, 1);
+          var eased = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+          draw(from + (target - from) * eased);
+          gliding = u < 1 ? window.requestAnimationFrame(step) : null;
+        };
+        goal = target;
+        gliding = window.requestAnimationFrame(step);
       };
       var forget = function () {
         while (timers.length) { window.clearTimeout(timers.pop()); }
       };
-      /* The whole family once: disc, diamond (p = 1), back through the disc to the square (p = infinity), disc again. */
-      var play = function () {
+      /* Exploring by touch: slowly to the diamond (p = 1), back through the disc to the square
+         (p = infinity), then the disc again. */
+      var explore = function () {
         forget();
+        rate = 0.06;
         aim(2);
-        timers.push(window.setTimeout(function () { aim(0); }, 800));
-        timers.push(window.setTimeout(function () { aim(1); }, 1800));
+        timers.push(window.setTimeout(function () { aim(0); }, 1500));
+        timers.push(window.setTimeout(function () { aim(1); }, 3200));
       };
 
-      draw(1);
+      /* Opening: the photo starts as a square (p = infinity) and slowly becomes a disc (p = 2). */
+      draw(calm ? 1 : 0);
       figure.insertBefore(svg, figure.firstChild);
       figure.classList.add('lpball--live');
       if (calm) { return; }
 
-      window.setTimeout(play, 600);
-      window.setTimeout(function () { ready = true; }, 3200);
+      window.setTimeout(function () { glide(1, 2800); }, 800);
+      window.setTimeout(function () { ready = true; }, 3700);
       /* With a mouse, p follows the pointer across the photo: diamond on the left, disc in the middle, square on the right. */
       hit.addEventListener('pointermove', function (event) {
         if (!ready || event.pointerType === 'touch') { return; }
         var box = hit.getBoundingClientRect();
         var x = (event.clientX - (box.left + box.width / 2)) / (box.width * 0.4);
         forget();
+        rate = 0.16;
         aim(1 - Math.max(-1, Math.min(1, x)));
       });
       hit.addEventListener('pointerleave', function (event) {
         if (!ready || event.pointerType === 'touch') { return; }
         forget();
+        rate = 0.1;
         aim(1);
       });
-      /* On a touch screen a finger scrolls the page, so a tap replays the family instead. */
+      /* On a touch screen a finger scrolls the page, so a tap explores the family instead. */
       hit.addEventListener('pointerup', function (event) {
         if (!ready || event.pointerType !== 'touch') { return; }
-        play();
+        explore();
       });
     };
 

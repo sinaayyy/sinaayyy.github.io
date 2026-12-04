@@ -51,8 +51,9 @@
   margin: 0;
 }
 
-.lpball img {
-  border-radius: 50%;
+.lpball img,
+.author__avatar .lpball img {
+  border-radius: 0;
   outline: 1px solid var(--global-text-color);
   outline-offset: 6px;
 }
