@@ -101,16 +101,21 @@ layout: default
       frame = window.requestAnimationFrame(step);
     };
 
-    draw(calm ? 1 : 0);
+    /* s = 2 / p: the resting shape is the disc (p = 2, s = 1) or the square (p = infinity, s = 0). */
+    var rest = document.documentElement.getAttribute('data-norm') === 'inf' ? 0 : 1;
+    draw(calm ? rest : 1 - rest);
+    if (calm) {
+      document.addEventListener('normchange', function (event) { rest = event.detail === 'inf' ? 0 : 1; draw(rest); });
+    }
     figure.insertBefore(svg, figure.firstChild);
     figure.classList.add('lpball--live');
 
     if (!calm) {
       var ready = false;
-      var goal = 1;
+      var goal = rest;
       var chasing = null;
-      /* While the pointer is on the photo, p follows its distance to the centre:
-         p = 2 on the rim, growing towards the centre (s = 2 / p is the relative radius). */
+      /* While the pointer is on the photo, p follows its distance to the centre: the resting norm
+         on the rim, sliding towards the other norm at the centre. */
       var chase = function () {
         var gap = goal - current;
         if (Math.abs(gap) < 0.004) {
@@ -127,30 +132,37 @@ layout: default
         var dx = event.clientX - (box.left + box.width / 2);
         var dy = event.clientY - (box.top + box.height / 2);
         var radius = Math.sqrt(dx * dx + dy * dy) / (box.width / 2);
-        goal = Math.max(0.12, Math.min(1, radius));
+        var inward = Math.max(0, Math.min(1, radius));
+        goal = rest === 1 ? Math.max(0.12, inward) : Math.min(0.88, 1 - inward);
         if (frame) { window.cancelAnimationFrame(frame); frame = null; }
         if (!chasing) { chasing = window.requestAnimationFrame(chase); }
       };
       var release = function () {
         if (!ready) { return; }
-        goal = 1;
+        goal = rest;
         if (!chasing) { chasing = window.requestAnimationFrame(chase); }
       };
       /* On a touch screen a finger scrolls the page, so a tap plays the morph once instead:
-         towards the square, then back to the disc. */
+         towards the other norm, then back to the resting one. */
       var tapTimer = null;
       var tap = function (event) {
         if (!ready || event.pointerType !== 'touch') { return; }
         if (frame) { window.cancelAnimationFrame(frame); frame = null; }
         if (tapTimer) { window.clearTimeout(tapTimer); }
-        goal = 0.12;
+        goal = rest === 1 ? 0.12 : 0.88;
         if (!chasing) { chasing = window.requestAnimationFrame(chase); }
         tapTimer = window.setTimeout(function () {
-          goal = 1;
+          goal = rest;
           if (!chasing) { chasing = window.requestAnimationFrame(chase); }
         }, 1100);
       };
-      window.setTimeout(function () { morph(1, 1700); }, 700);
+      window.setTimeout(function () { morph(rest, 1700); }, 700);
+      document.addEventListener('normchange', function (event) {
+        rest = event.detail === 'inf' ? 0 : 1;
+        goal = rest;
+        if (frame) { window.cancelAnimationFrame(frame); frame = null; }
+        if (!chasing) { chasing = window.requestAnimationFrame(chase); }
+      });
       window.setTimeout(function () { ready = true; }, 2500);
       hit.addEventListener('pointermove', follow);
       hit.addEventListener('pointerdown', follow);

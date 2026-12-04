@@ -1,2 +1,30 @@
 <!-- start custom footer snippets -->
+
+<!-- Norm switch: the 2-norm draws round shapes, the infinity norm square ones -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    var button = document.querySelector('#norm-toggle a');
+    if (!button) { return; }
+    var show = function (norm) {
+      var sub = button.querySelector('sub');
+      if (sub) { sub.textContent = norm === 'inf' ? '\u221E' : '2'; }
+      button.setAttribute('aria-pressed', norm === 'inf' ? 'true' : 'false');
+    };
+    var current = function () { return root.getAttribute('data-norm') === 'inf' ? 'inf' : '2'; };
+    var toggle = function () {
+      var norm = current() === 'inf' ? '2' : 'inf';
+      if (norm === 'inf') { root.setAttribute('data-norm', 'inf'); } else { root.removeAttribute('data-norm'); }
+      try { localStorage.setItem('norm', norm); } catch (e) {}
+      show(norm);
+      document.dispatchEvent(new CustomEvent('normchange', { detail: norm }));
+    };
+    show(current());
+    button.addEventListener('click', toggle);
+    button.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); }
+    });
+  })();
+</script>
+
 <!-- end custom footer snippets -->

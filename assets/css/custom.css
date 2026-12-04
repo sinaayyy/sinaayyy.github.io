@@ -597,3 +597,45 @@
     transform: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Norm switch: round shapes under the 2-norm, square ones under the infinity norm
+   -------------------------------------------------------------------------- */
+
+#norm-toggle a {
+  font-family: var(--serif);
+  font-style: italic;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+#norm-toggle sub {
+  display: inline-block;
+  min-width: 0.9em;
+  font-style: normal;
+  font-size: 0.7em;
+}
+
+.author__avatar img,
+.timeline__logos img,
+.lpball img {
+  transition: border-radius 0.5s ease;
+}
+
+html[data-norm="inf"] .author__avatar img,
+html[data-norm="inf"] .lpball img {
+  border-radius: 0;
+}
+
+html[data-norm="inf"] .timeline__logos img {
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .author__avatar img,
+  .timeline__logos img,
+  .lpball img {
+    transition: none;
+  }
+}
