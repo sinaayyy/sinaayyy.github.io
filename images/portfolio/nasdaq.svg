@@ -1,142 +1,121 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
-  <title id="t">NASDAQ closing-auction model: price path and order book, five purged folds with one LightGBM each, averaged and zero-sum prediction</title>
+  <title id="t">NASDAQ closing-auction model shown as a trading terminal: candlesticks and order book, five purged folds with one LightGBM each, averaged and zero-sum prediction</title>
   <defs>
-    <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#2b2d2c"/>
-    </marker>
-    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#0d6a5d"/>
+    <marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ffc857"/>
     </marker>
   </defs>
-  <rect width="800" height="450" fill="#ffffff"/>
 
-  <!-- Panel titles -->
-  <g font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="bold" fill="#2b2d2c">
-    <text x="28" y="50">Closing auction</text>
-    <text x="296" y="50">Purged folds</text>
-    <text x="606" y="50">Prediction</text>
-  </g>
-  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#6a6f6c">
-    <text x="28" y="68">last 10 minutes, every 10 s</text>
-    <text x="296" y="68">one LightGBM per fold</text>
-    <text x="606" y="68">average, then zero-sum</text>
+  <!-- Terminal window -->
+  <rect width="800" height="450" fill="#0d1117"/>
+  <rect x="10" y="10" width="780" height="430" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.4"/>
+  <path d="M10 44 H790" stroke="#21262d" stroke-width="1.4"/>
+  <circle cx="30" cy="27" r="5" fill="#ff5f56"/><circle cx="47" cy="27" r="5" fill="#ffbd2e"/><circle cx="64" cy="27" r="5" fill="#27c93f"/>
+  <text x="86" y="31" font-family="Consolas, Menlo, monospace" font-size="12" fill="#7d8590">optiver / trading-at-the-close</text>
+  <g stroke="#21262d" stroke-width="1.4" stroke-dasharray="4 5">
+    <path d="M282 44 V440"/><path d="M546 44 V440"/>
   </g>
 
-  <!-- Panel 1: price path, with the 60 s to predict -->
-  <rect x="180" y="92" width="22" height="140" fill="#e8f2f0"/>
-  <path d="M40 232 H266" stroke="#2b2d2c" stroke-width="1.4" fill="none"/>
-  <path d="M266 92 V232" stroke="#2b2d2c" stroke-width="1.4" fill="none"/>
-  <path d="M180 92 V232" stroke="#6a6f6c" stroke-width="1" fill="none"/>
-  <polyline points="40,180 50,172 60,176 70,165 80,170 90,158 100,163 110,150 120,156 130,146 140,152 150,141 160,147 170,138 180,143" fill="none" stroke="#2b2d2c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <polyline points="202,128 215,134 228,124 241,130 254,120 266,125" fill="none" stroke="#6a6f6c" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" opacity="0.6"/>
-  <path d="M180 143 L202 128" stroke="#0d6a5d" stroke-width="2.4" stroke-dasharray="5 4" fill="none"/>
-  <circle cx="202" cy="128" r="5" fill="#0d6a5d"/>
-  <g font-family="Consolas, Menlo, monospace" font-size="12">
-    <text x="180" y="249" text-anchor="middle" fill="#6a6f6c">now</text>
-    <text x="266" y="249" text-anchor="end" fill="#2b2d2c">close</text>
-    <text x="191" y="86" text-anchor="middle" fill="#0d6a5d">+60 s</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold" letter-spacing="1.5" fill="#e6edf3">
+    <text x="28" y="72">CLOSING AUCTION</text>
+    <text x="300" y="72">PURGED FOLDS</text>
+    <text x="564" y="72">PREDICTION</text>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="11" fill="#7d8590">
+    <text x="28" y="88">last 10 min, every 10 s</text>
+    <text x="300" y="88">one LightGBM per fold</text>
+    <text x="564" y="88">average, then zero-sum</text>
   </g>
 
-  <!-- Panel 1: order book -->
-  <text x="28" y="290" font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="1.5" fill="#6a6f6c">ORDER BOOK</text>
-  <g fill="#0d6a5d">
-    <rect x="68" y="304" width="84" height="14"/>
-    <rect x="90" y="324" width="62" height="14"/>
-    <rect x="52" y="344" width="100" height="14"/>
-    <rect x="106" y="364" width="46" height="14"/>
+  <!-- Candlesticks, then the 60 s to predict -->
+  <rect x="206" y="104" width="22" height="100" fill="#ffc857" opacity="0.14"/>
+  <path d="M34 204 H266" stroke="#30363d" stroke-width="1.4"/>
+  <path d="M262 104 V204" stroke="#7d8590" stroke-width="1.2"/>
+  <g stroke="#3ddc97" stroke-width="1.4">
+    <path d="M45.5 164 V180"/><path d="M69.5 156 V175"/><path d="M93.5 148 V167"/><path d="M117.5 142 V160"/><path d="M141.5 136 V153"/><path d="M165.5 130 V148"/><path d="M189.5 125 V142"/>
   </g>
-  <g fill="#c98a1b">
-    <rect x="154" y="304" width="40" height="14"/>
-    <rect x="154" y="324" width="70" height="14"/>
-    <rect x="154" y="344" width="52" height="14"/>
-    <rect x="154" y="364" width="90" height="14"/>
+  <g fill="#3ddc97">
+    <rect x="42" y="168" width="7" height="8"/><rect x="66" y="160" width="7" height="12"/><rect x="90" y="152" width="7" height="12"/><rect x="114" y="146" width="7" height="11"/><rect x="138" y="140" width="7" height="10"/><rect x="162" y="134" width="7" height="11"/><rect x="186" y="129" width="7" height="10"/>
   </g>
-  <path d="M153 298 V384" stroke="#2b2d2c" stroke-width="1.4" fill="none"/>
-  <g font-family="Consolas, Menlo, monospace" font-size="12" text-anchor="middle">
-    <text x="102" y="400" fill="#0d6a5d">bid</text>
-    <text x="204" y="400" fill="#96650d">ask</text>
+  <g stroke="#ff5c5c" stroke-width="1.4">
+    <path d="M57.5 165 V176"/><path d="M81.5 157 V168"/><path d="M105.5 149 V161"/><path d="M129.5 143 V154"/><path d="M153.5 137 V149"/><path d="M177.5 131 V143"/><path d="M201.5 126 V137"/>
   </g>
-
-  <!-- Panel 2: five purged folds, one tree model each -->
-  <g fill="#ebe8df">
-    <rect x="296" y="92" width="190" height="22"/>
-    <rect x="296" y="126" width="190" height="22"/>
-    <rect x="296" y="160" width="190" height="22"/>
-    <rect x="296" y="194" width="190" height="22"/>
-    <rect x="296" y="228" width="190" height="22"/>
+  <g fill="#ff5c5c">
+    <rect x="54" y="168" width="7" height="4"/><rect x="78" y="160" width="7" height="4"/><rect x="102" y="152" width="7" height="5"/><rect x="126" y="146" width="7" height="4"/><rect x="150" y="140" width="7" height="5"/><rect x="174" y="134" width="7" height="5"/><rect x="198" y="129" width="7" height="4"/>
   </g>
-  <g fill="#ffffff">
-    <rect x="334" y="92" width="6" height="22"/>
-    <rect x="328" y="126" width="6" height="22"/><rect x="372" y="126" width="6" height="22"/>
-    <rect x="366" y="160" width="6" height="22"/><rect x="410" y="160" width="6" height="22"/>
-    <rect x="404" y="194" width="6" height="22"/><rect x="448" y="194" width="6" height="22"/>
-    <rect x="442" y="228" width="6" height="22"/>
-  </g>
-  <g fill="#0d6a5d">
-    <rect x="296" y="92" width="38" height="22"/>
-    <rect x="334" y="126" width="38" height="22"/>
-    <rect x="372" y="160" width="38" height="22"/>
-    <rect x="410" y="194" width="38" height="22"/>
-    <rect x="448" y="228" width="38" height="22"/>
-  </g>
-  <g stroke="#2b2d2c" stroke-width="1.4" fill="#ffffff">
-    <path d="M520 97 L512 111 M520 97 L528 111" fill="none"/><circle cx="520" cy="97" r="3.4"/><circle cx="512" cy="111" r="3.4"/><circle cx="528" cy="111" r="3.4"/>
-    <path d="M520 131 L512 145 M520 131 L528 145" fill="none"/><circle cx="520" cy="131" r="3.4"/><circle cx="512" cy="145" r="3.4"/><circle cx="528" cy="145" r="3.4"/>
-    <path d="M520 165 L512 179 M520 165 L528 179" fill="none"/><circle cx="520" cy="165" r="3.4"/><circle cx="512" cy="179" r="3.4"/><circle cx="528" cy="179" r="3.4"/>
-    <path d="M520 199 L512 213 M520 199 L528 213" fill="none"/><circle cx="520" cy="199" r="3.4"/><circle cx="512" cy="213" r="3.4"/><circle cx="528" cy="213" r="3.4"/>
-    <path d="M520 233 L512 247 M520 233 L528 247" fill="none"/><circle cx="520" cy="233" r="3.4"/><circle cx="512" cy="247" r="3.4"/><circle cx="528" cy="247" r="3.4"/>
-  </g>
-  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#6a6f6c">
-    <rect x="296" y="266" width="12" height="12" fill="#ebe8df"/><text x="313" y="277">train</text>
-    <rect x="362" y="266" width="12" height="12" fill="#0d6a5d"/><text x="379" y="277">validation</text>
-    <rect x="464.5" y="266.5" width="11" height="11" fill="#ffffff" stroke="#6a6f6c"/><text x="481" y="277">purged</text>
+  <polyline points="228,118 238,124 248,114 262,119" fill="none" stroke="#7d8590" stroke-width="1.4" stroke-dasharray="2 4" stroke-linecap="round"/>
+  <path d="M206 133 L228 118" stroke="#ffc857" stroke-width="2.2" stroke-dasharray="5 4" fill="none"/>
+  <circle cx="228" cy="118" r="5" fill="#ffc857"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="11">
+    <text x="206" y="219" text-anchor="middle" fill="#7d8590">now</text>
+    <text x="262" y="219" text-anchor="end" fill="#e6edf3">close</text>
+    <text x="217" y="99" text-anchor="middle" fill="#ffc857">+60s</text>
   </g>
 
-  <!-- Panel 2: features -->
-  <text x="296" y="318" font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="1.5" fill="#6a6f6c">FEATURES</text>
-  <g fill="#ffffff" stroke="#2b2d2c" stroke-width="1.2">
-    <rect x="296" y="330" width="96" height="28" rx="14"/>
-    <rect x="400" y="330" width="94" height="28" rx="14"/>
-    <rect x="502" y="330" width="46" height="28" rx="14"/>
+  <!-- Order book -->
+  <text x="28" y="248" font-family="Consolas, Menlo, monospace" font-size="11" letter-spacing="1.5" fill="#7d8590">ORDER BOOK</text>
+  <g fill="#3ddc97">
+    <rect x="66" y="258" width="84" height="12"/><rect x="88" y="276" width="62" height="12"/><rect x="50" y="294" width="100" height="12"/><rect x="104" y="312" width="46" height="12"/>
   </g>
-  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#2b2d2c" text-anchor="middle">
-    <text x="344" y="348">imbalances</text>
-    <text x="447" y="348">order flow</text>
-    <text x="525" y="348">lags</text>
+  <g fill="#ff5c5c">
+    <rect x="152" y="258" width="40" height="12"/><rect x="152" y="276" width="70" height="12"/><rect x="152" y="294" width="52" height="12"/><rect x="152" y="312" width="90" height="12"/>
   </g>
-  <path d="M254 344 H290" stroke="#2b2d2c" stroke-width="1.4" fill="none" marker-end="url(#ink)"/>
-  <path d="M274 160 H290" stroke="#2b2d2c" stroke-width="1.4" fill="none" marker-end="url(#ink)"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="11" text-anchor="middle">
+    <text x="100" y="342" fill="#3ddc97">BID</text>
+    <text x="202" y="342" fill="#ff5c5c">ASK</text>
+  </g>
+  <g fill="#161b22" stroke="#30363d" stroke-width="1.2">
+    <rect x="28" y="364" width="88" height="26" rx="13"/><rect x="122" y="364" width="86" height="26" rx="13"/><rect x="214" y="364" width="50" height="26" rx="13"/>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="11" fill="#e6edf3" text-anchor="middle">
+    <text x="72" y="381">imbalances</text><text x="165" y="381">order flow</text><text x="239" y="381">lags</text>
+  </g>
 
-  <!-- Panel 3: the five models are averaged -->
-  <g fill="none" stroke="#0d6a5d" stroke-width="1.4">
-    <path d="M538 104 L604 171"/>
-    <path d="M538 138 L604 171"/>
-    <path d="M538 172 L604 171"/>
-    <path d="M538 206 L604 171"/>
-    <path d="M538 240 L604 171"/>
+  <!-- Five purged folds, one tree model each -->
+  <g fill="#21262d">
+    <rect x="300" y="104" width="190" height="20"/><rect x="300" y="138" width="190" height="20"/><rect x="300" y="172" width="190" height="20"/><rect x="300" y="206" width="190" height="20"/><rect x="300" y="240" width="190" height="20"/>
   </g>
-  <circle cx="606" cy="171" r="6.5" fill="#0d6a5d"/>
-  <path d="M615 171 H634" stroke="#0d6a5d" stroke-width="1.6" fill="none" marker-end="url(#teal)"/>
+  <g fill="#0d1117">
+    <rect x="338" y="104" width="6" height="20"/>
+    <rect x="332" y="138" width="6" height="20"/><rect x="376" y="138" width="6" height="20"/>
+    <rect x="370" y="172" width="6" height="20"/><rect x="414" y="172" width="6" height="20"/>
+    <rect x="408" y="206" width="6" height="20"/><rect x="452" y="206" width="6" height="20"/>
+    <rect x="446" y="240" width="6" height="20"/>
+  </g>
+  <g fill="#3ddc97">
+    <rect x="300" y="104" width="38" height="20"/><rect x="338" y="138" width="38" height="20"/><rect x="376" y="172" width="38" height="20"/><rect x="414" y="206" width="38" height="20"/><rect x="452" y="240" width="38" height="20"/>
+  </g>
+  <g stroke="#e6edf3" stroke-width="1.4" fill="#0d1117">
+    <path d="M516 108 L509 121 M516 108 L523 121" fill="none"/><circle cx="516" cy="108" r="3.2"/><circle cx="509" cy="121" r="3.2"/><circle cx="523" cy="121" r="3.2"/>
+    <path d="M516 142 L509 155 M516 142 L523 155" fill="none"/><circle cx="516" cy="142" r="3.2"/><circle cx="509" cy="155" r="3.2"/><circle cx="523" cy="155" r="3.2"/>
+    <path d="M516 176 L509 189 M516 176 L523 189" fill="none"/><circle cx="516" cy="176" r="3.2"/><circle cx="509" cy="189" r="3.2"/><circle cx="523" cy="189" r="3.2"/>
+    <path d="M516 210 L509 223 M516 210 L523 223" fill="none"/><circle cx="516" cy="210" r="3.2"/><circle cx="509" cy="223" r="3.2"/><circle cx="523" cy="223" r="3.2"/>
+    <path d="M516 244 L509 257 M516 244 L523 257" fill="none"/><circle cx="516" cy="244" r="3.2"/><circle cx="509" cy="257" r="3.2"/><circle cx="523" cy="257" r="3.2"/>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="11" fill="#7d8590">
+    <rect x="300.5" y="276.5" width="10" height="10" fill="#21262d" stroke="#30363d"/><text x="316" y="286">train</text>
+    <rect x="360" y="276" width="11" height="11" fill="#3ddc97"/><text x="376" y="286">validation</text>
+    <rect x="456.5" y="276.5" width="10" height="10" fill="none" stroke="#7d8590" stroke-dasharray="2 2"/><text x="472" y="286">purged</text>
+  </g>
+  <text x="300" y="334" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="bold" fill="#e6edf3">LightGBM x 5</text>
+  <text x="300" y="353" font-family="Consolas, Menlo, monospace" font-size="11" fill="#7d8590">objective: mean absolute error</text>
 
-  <!-- Panel 3: predictions across stocks sum to zero -->
-  <g fill="#0d6a5d">
-    <rect x="644" y="137" width="11" height="34"/>
-    <rect x="677" y="153" width="11" height="18"/>
-    <rect x="710" y="145" width="11" height="26"/>
-    <rect x="743" y="161" width="11" height="10"/>
+  <!-- The five models are averaged, then made zero-sum across stocks -->
+  <g fill="none" stroke="#ffc857" stroke-width="1.3" opacity="0.85">
+    <path d="M528 114 L600 182"/><path d="M528 148 L600 182"/><path d="M528 182 L600 182"/><path d="M528 216 L600 182"/><path d="M528 250 L600 182"/>
   </g>
-  <g fill="#c98a1b">
-    <rect x="660.5" y="171" width="11" height="22"/>
-    <rect x="693.5" y="171" width="11" height="40"/>
-    <rect x="726.5" y="171" width="11" height="12"/>
-    <rect x="759.5" y="171" width="11" height="14"/>
+  <circle cx="602" cy="182" r="6.5" fill="#ffc857"/>
+  <path d="M611 182 H632" stroke="#ffc857" stroke-width="1.6" fill="none" marker-end="url(#amber)"/>
+  <g fill="#3ddc97">
+    <rect x="642" y="148" width="11" height="34"/><rect x="675" y="164" width="11" height="18"/><rect x="708" y="156" width="11" height="26"/><rect x="741" y="172" width="11" height="10"/>
   </g>
-  <path d="M640 171 H774" stroke="#2b2d2c" stroke-width="1.2" fill="none"/>
-  <text x="707" y="236" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#6a6f6c">sum over stocks = 0</text>
-  <path d="M707 246 V284" stroke="#0d6a5d" stroke-width="1.6" fill="none" marker-end="url(#teal)"/>
-
-  <!-- Panel 3: output -->
-  <rect x="622" y="290" width="170" height="70" fill="#e8f2f0" stroke="#0d6a5d" stroke-width="1.8"/>
-  <text x="707" y="322" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="bold" fill="#094a41">Predicted move</text>
-  <text x="707" y="344" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#0d6a5d">next 60 s, per stock</text>
+  <g fill="#ff5c5c">
+    <rect x="658.5" y="182" width="11" height="22"/><rect x="691.5" y="182" width="11" height="40"/><rect x="724.5" y="182" width="11" height="12"/><rect x="757.5" y="182" width="11" height="14"/>
+  </g>
+  <path d="M638 182 H772" stroke="#7d8590" stroke-width="1.2"/>
+  <text x="705" y="246" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#7d8590">sum over stocks = 0</text>
+  <path d="M696 256 V288" stroke="#ffc857" stroke-width="1.6" fill="none" marker-end="url(#amber)"/>
+  <rect x="616" y="294" width="160" height="70" rx="6" fill="#161b22" stroke="#3ddc97" stroke-width="1.8"/>
+  <text x="696" y="325" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="15" font-weight="bold" fill="#3ddc97">PREDICTED MOVE</text>
+  <text x="696" y="345" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#7d8590">next 60 s, per stock</text>
 </svg>

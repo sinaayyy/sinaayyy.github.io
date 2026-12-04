@@ -20,4 +20,6 @@ Member of the data core team of [AtlasIA](https://huggingface.co/atlasia), the o
 - **TerjamaBench.** Contributor to this 850-sentence benchmark for English-Darija translation. I am credited in the [article](https://huggingface.co/blog/imomayiz/terjama-bench).
 - **Atlas-Chat.** I took part in the first fine-tuning trials of this Darija language model, later released by MBZUAI Paris and AtlasIA ([paper](https://arxiv.org/abs/2409.17912)).
 
+**Links:** [TerjamaBench article](https://huggingface.co/blog/imomayiz/terjama-bench), [Atlas-Chat paper on Hugging Face](https://huggingface.co/papers/2409.17912), [Atlas-Chat model](https://huggingface.co/MBZUAI-Paris/Atlas-Chat-9B), [AtlasIA on Hugging Face](https://huggingface.co/atlasia), [atlasia.ma](https://atlasia.ma)
+
 **Stack:** Hugging Face, spaCy, LLM fine-tuning

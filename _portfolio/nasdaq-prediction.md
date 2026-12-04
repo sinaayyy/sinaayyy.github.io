@@ -8,10 +8,10 @@ order: 2
 kind: "Kaggle silver medal"
 medal: true
 image: "portfolio/nasdaq.svg"
-image_alt: "Pipeline: order book, features, purged cross-validation, one LightGBM per fold, averaging and zero-sum post-processing"
+image_alt: "Trading-terminal view: candlesticks and order book, five purged folds with one LightGBM each, averaged and zero-sum prediction"
 ---
 
-![Pipeline: order book, features, purged cross-validation, one LightGBM per fold, averaging and zero-sum post-processing](/images/portfolio/nasdaq.svg)
+![Trading-terminal view: candlesticks and order book, five purged folds with one LightGBM each, averaged and zero-sum prediction](/images/portfolio/nasdaq.svg)
 
 Optiver Kaggle competition: **silver medal (top 4%)**.
 
