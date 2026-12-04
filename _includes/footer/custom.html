@@ -111,14 +111,17 @@
 
       window.setTimeout(function () { glide(1, 2800); }, 800);
       window.setTimeout(function () { ready = true; }, 3700);
-      /* With a mouse, p follows the pointer across the photo: diamond on the left, disc in the middle, square on the right. */
+      /* With a mouse, p follows the distance to the centre of the photo: diamond (p = 1) at the centre,
+         disc (p = 2) half-way out, square (p = infinity) near the rim. */
       hit.addEventListener('pointermove', function (event) {
         if (!ready || event.pointerType === 'touch') { return; }
         var box = hit.getBoundingClientRect();
-        var x = (event.clientX - (box.left + box.width / 2)) / (box.width * 0.4);
+        var dx = event.clientX - (box.left + box.width / 2);
+        var dy = event.clientY - (box.top + box.height / 2);
+        var far = Math.min(1, Math.sqrt(dx * dx + dy * dy) / (box.width * 0.44));
         forget();
         rate = 0.16;
-        aim(1 - Math.max(-1, Math.min(1, x)));
+        aim(2 * (1 - far));
       });
       hit.addEventListener('pointerleave', function (event) {
         if (!ready || event.pointerType === 'touch') { return; }
