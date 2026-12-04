@@ -1,15 +1,19 @@
 ---
 title: "Real-time CV Search Platform"
-excerpt: "Real-time semantic search over CVs, in production."
+excerpt: "Search engine over CVs: continuous ingestion, hybrid search in a vector database, in production."
 collection: portfolio
 theme: "Software"
 order: 20
+image: "portfolio/cv-search.svg"
+image_alt: "Architecture: CVs go from S3 storage through ingestion into Weaviate, and a FastAPI service answers searches"
 ---
 
-Real-time semantic search over CVs, deployed in production.
+![Architecture: CVs go from S3 storage through ingestion into Weaviate, and a FastAPI service answers searches](/images/portfolio/cv-search.svg)
 
-**Approach:** an ETL pipeline loads CVs into a vector database, search uses embeddings, Grafana handles monitoring.
+Search engine over CVs, deployed in production.
 
-**Stack:** Redis, Docker, Weaviate, ETL, Grafana, Kubernetes, Amazon S3
+**Approach:** a continuous ingestion pipeline parses the CVs (Unstructured) and loads them into Weaviate. A FastAPI service runs a hybrid search, keywords plus embeddings, and returns the matching PDF from S3 storage.
 
-[View on GitHub](https://github.com/sinaayyy/Moteur_de_recherche)
+**Stack:** Weaviate, Unstructured, FastAPI, MinIO (S3), Redis, Docker, Kubernetes, Grafana
+
+The code is not public.
