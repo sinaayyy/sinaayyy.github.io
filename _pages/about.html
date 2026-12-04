@@ -60,7 +60,7 @@ redirect_from:
 </section>
 
 <section class="block reveal" id="publications">
-  <div class="block__head"><h2>Publications</h2><a class="block__more" href="{{ base_path }}/publications/">All publications</a></div>
+  <div class="block__head"><h2>Publications</h2><span class="block__more"><a href="{{ base_path }}/publications/">All publications</a> / <a href="{{ base_path }}/talks/">Talks</a></span></div>
   <div class="pubs">
     {% assign accepted = site.publications | where: "category", "conferences" | sort: "date" | reverse %}
     {% for post in accepted %}
@@ -78,7 +78,7 @@ redirect_from:
   <div class="block__head"><h2>Experience and education</h2><a class="block__more" href="{{ base_path }}/cv/">Full CV</a></div>
   <ul class="timeline">
     <li><span class="timeline__when">2024 - now</span><div class="timeline__what"><p><strong>PhD Researcher</strong>, LISV (Université Paris-Saclay) and Alten Labs</p><p>Semi-supervised federated learning for object detection on UAVs. CIFRE industrial doctorate, with graduate coursework at MVA (ENS Paris-Saclay).</p></div><span class="timeline__logos"><img src="{{ base_path }}/images/logos/paris-saclay.svg" alt="Université Paris-Saclay"><img src="{{ base_path }}/images/logos/alten.svg" alt="ALTEN"></span></li>
-    <li><span class="timeline__when">2025 - now</span><div class="timeline__what"><p><strong>Lecturer</strong>, ECE Paris and ESIEE Paris</p><p>AI, MLOps, Mathematics, Big Data, Full-Stack Data Applications. Two courses taught in English.</p></div><span class="timeline__logos"><img src="{{ base_path }}/images/logos/ece.svg" alt="ECE Paris"><img src="{{ base_path }}/images/logos/esiee.svg" alt="ESIEE Paris"></span></li>
+    <li><span class="timeline__when">2025 - now</span><div class="timeline__what"><p><strong>Lecturer</strong>, ECE Paris and ESIEE Paris</p><p>AI, MLOps, Mathematics, Big Data, Full-Stack Data Applications. Two courses taught in English. <a href="{{ base_path }}/teaching/">Course list</a>.</p></div><span class="timeline__logos"><img src="{{ base_path }}/images/logos/ece.svg" alt="ECE Paris"><img src="{{ base_path }}/images/logos/esiee.svg" alt="ESIEE Paris"></span></li>
     <li><span class="timeline__when">2024 - 2025</span><div class="timeline__what"><p><strong>Data Core Team Member</strong>, AtlasIA</p><p>Open-source community for Moroccan Arabic AI: Terjman translation data, first fine-tuning trials of <a href="https://arxiv.org/abs/2409.17912">Atlas-Chat</a>, <a href="https://huggingface.co/blog/imomayiz/terjama-bench">TerjamaBench</a>.</p></div><span class="timeline__logos"><img src="{{ base_path }}/images/logos/atlasia.png" alt="AtlasIA"></span></li>
     <li><span class="timeline__when">2023 - 2024</span><div class="timeline__what"><p><strong>Deep Learning Engineer</strong>, Lincoln</p><p>Built a patented multi-modal RAG system.</p></div><span class="timeline__logos"><img src="{{ base_path }}/images/logos/lincoln.png" alt="Lincoln"></span></li>
     <li><span class="timeline__when">2021 - 2023</span><div class="timeline__what"><p><strong>Two Master's degrees</strong>, Université Paris Cité</p><p>Mathematics and Applications, and Fundamental and Applied Computer Science (MIDS dual-degree programme).</p></div><span class="timeline__logos"><img src="{{ base_path }}/images/logos/paris-cite.svg" alt="Université Paris Cité"></span></li>

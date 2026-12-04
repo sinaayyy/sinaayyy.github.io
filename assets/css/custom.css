@@ -639,3 +639,22 @@ html[data-norm="inf"] .timeline__logos img {
     transition: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Header links jump to the sections of the home page
+   -------------------------------------------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.home .block,
+.home .hero {
+  scroll-margin-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
