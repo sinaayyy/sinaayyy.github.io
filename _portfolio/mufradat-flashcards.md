@@ -2,6 +2,9 @@
 title: "Mufradāt: Arabic Vocabulary Flashcards"
 excerpt: "Web app to learn Arabic vocabulary with flashcards, online at flashcards-arabe.vercel.app."
 collection: portfolio
+featured: true
+order: 2
+kind: "Website"
 ---
 
 Web app to learn Arabic vocabulary with flashcards.

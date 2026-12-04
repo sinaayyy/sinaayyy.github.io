@@ -1,0 +1,12 @@
+{% include base_path %}
+<article class="pub{% if post.image %} pub--figure{% endif %}">
+  {% if post.image %}<a class="pub__figure" href="{{ base_path }}{{ post.url }}"><img src="{{ base_path }}/images/{{ post.image }}" alt="{{ post.image_alt | default: 'Main figure of the paper' }}" loading="lazy"></a>{% endif %}
+  <div class="pub__body">
+    {% unless post.status %}<p class="pub__tag">{{ post.badge | default: post.venue }}{% if post.highlight %}<mark>{{ post.highlight }}</mark>{% endif %}</p>{% endunless %}
+    <h3><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></h3>
+    {% if post.authors %}<p class="pub__authors">{{ post.authors | replace: "Y. Bardes", "<strong>Y. Bardes</strong>" }}</p>{% endif %}
+    {% if post.venue %}<p class="pub__venue">{{ post.venue }}</p>{% endif %}
+    {% unless post.status %}{% if post.excerpt %}<p class="pub__summary">{{ post.excerpt | strip_html }}</p>{% endif %}{% endunless %}
+    <p class="pub__links"><a href="{{ base_path }}{{ post.url }}">Details</a>{% for link in post.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</p>
+  </div>
+</article>

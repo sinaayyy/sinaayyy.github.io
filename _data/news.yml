@@ -1,0 +1,17 @@
+# News shown on the home page, most recent first.
+# "text" may contain HTML links.
+
+- date: "11 / 2026"
+  text: 'Presented <a href="/publication/2026-mveo-waste-items-to-cleanup-units">From Waste Items to Cleanup Units</a> at BMVC 2026 (MVEO Workshop), Lancaster.'
+
+- date: "11 / 2026"
+  text: 'New paper on federated semi-supervised object detection submitted, now under anonymous review.'
+
+- date: "10 / 2026"
+  text: 'Oral presentation of <a href="/publication/2026-flta-hardware-aware-detector-selection">Hardware-Aware Detector Selection for Federated UAV Waste Monitoring</a> at IEEE FLTA 2026, Paris.'
+
+- date: "09 / 2026"
+  text: 'Started teaching Big Data and Full-Stack Data Applications at ESIEE Paris.'
+
+- date: "09 / 2025"
+  text: 'Started teaching AI, MLOps and Mathematics at ECE Paris.'

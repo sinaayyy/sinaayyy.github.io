@@ -5,6 +5,8 @@ category: conferences
 permalink: /publication/2026-mveo-waste-items-to-cleanup-units
 excerpt: 'A geometry-first method with visual correction that turns waste-item boxes into cleanup units. Detection mAP@0.5 rises from 0.434 to 0.563 (manual labels: 0.610).'
 date: 2026-11-26
+badge: 'BMVC 2026 Workshop'
+authors: 'Y. Bardes, H. Soubra, Z. Noumir, A. Ramdane-Chérif'
 venue: 'British Machine Vision Conference (BMVC 2026), MVEO Workshop, Lancaster'
 citation: 'Y. Bardes, H. Soubra, Z. Noumir, A. Ramdane-Chérif. &quot;From Waste Items to Cleanup Units: Harmonizing Instance Granularity with Geometry and Visual Context.&quot; <i>BMVC 2026, MVEO Workshop</i>, Lancaster.'
 ---

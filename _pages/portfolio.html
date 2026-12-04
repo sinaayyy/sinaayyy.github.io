@@ -7,8 +7,14 @@ author_profile: true
 
 {% include base_path %}
 
-
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
-
+<div class="cards cards--2">
+  {% assign featured = site.portfolio | where: "featured", true | sort: "order" %}
+  {% for post in featured %}
+    {% include project-card.html %}
+  {% endfor %}
+  {% for post in site.portfolio %}
+    {% unless post.featured %}
+      {% include project-card.html %}
+    {% endunless %}
+  {% endfor %}
+</div>

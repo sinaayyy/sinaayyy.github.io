@@ -2,6 +2,10 @@
 title: "NASDAQ Closing Price Prediction"
 excerpt: "Optiver Kaggle competition, silver medal (top 4%). Time-series model for NASDAQ closing prices."
 collection: portfolio
+featured: true
+order: 4
+kind: "Kaggle silver medal"
+medal: true
 ---
 
 Optiver Kaggle competition: **silver medal (top 4%)**.

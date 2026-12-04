@@ -1,0 +1,102 @@
+---
+layout: home
+permalink: /
+title: "Yanis Bardes"
+seo_title: "Yanis Bardes - PhD Researcher in AI, Semi-Supervised & Federated Learning"
+description: "Yanis Bardes, PhD researcher in AI at Université Paris-Saclay (LISV) and Alten Labs. Semi-supervised federated learning for object detection on UAVs."
+redirect_from:
+  - /about/
+  - /about.html
+---
+
+{% include base_path %}
+
+<section class="hero">
+  <figure class="hero__photo detbox">
+    <img src="{{ base_path }}/images/{{ site.author.avatar }}" alt="{{ site.author.name }}" width="170" height="170" fetchpriority="high">
+    <figcaption class="detbox__label" aria-hidden="true">person <span data-count="0.99">0.99</span></figcaption>
+  </figure>
+  <div class="hero__body">
+    <h1 class="hero__name">{{ site.author.name }}</h1>
+    <p class="hero__role">PhD candidate in AI, Université Paris-Saclay and Alten Labs</p>
+    <p class="hero__bio">I work on <strong>semi-supervised federated learning for object detection</strong>: training detectors with few labels and data that stays on the devices. The application is waste detection by drone. I am supervised by Amar Ramdane-Chérif (LISV), Hassan Soubra (ECE Paris) and Zineb Noumir (Alten Labs), and I teach at ECE Paris and ESIEE Paris.</p>
+    <p class="hero__interests">semi-supervised learning / federated learning / on-device training / computer vision / data and benchmarks</p>
+    <ul class="hero__links">
+      <li><a href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a></li>
+      <li><a href="{{ site.author.googlescholar }}"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a></li>
+      <li><a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+      <li><a href="{{ base_path }}/cv/"><i class="fas fa-file-lines" aria-hidden="true"></i>CV</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block reveal" id="news">
+  <div class="block__head"><h2>News</h2></div>
+  <ul class="news">
+    {% for item in site.data.news limit: 5 %}
+    <li><time>{{ item.date }}</time><p>{{ item.text }}</p></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="block reveal" id="research">
+  <div class="block__head"><h2>Research</h2></div>
+  <p class="block__lead">Drones collect more images than anyone can annotate, and the images often cannot leave the device.</p>
+  <div class="themes">
+    <div>
+      <h3>Semi-supervised federated detection</h3>
+      <p>The server holds a few labels. Clients train on their own unlabeled images, pseudo-labeled by a teacher.</p>
+    </div>
+    <div>
+      <h3>Training on the device</h3>
+      <p>Which detectors can be trained on a Jetson Orin NX, and which parts to adapt during federated learning.</p>
+    </div>
+    <div>
+      <h3>Data and labels</h3>
+      <p>Building aerial waste datasets and harmonizing annotations that disagree across sources.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block reveal" id="publications">
+  <div class="block__head"><h2>Publications</h2><a class="block__more" href="{{ base_path }}/publications/">All publications</a></div>
+  <div class="pubs">
+    {% assign accepted = site.publications | where: "category", "conferences" | sort: "date" | reverse %}
+    {% for post in accepted %}
+      {% include pub-card.html %}
+    {% endfor %}
+    <p class="pubs__label">Under review</p>
+    {% assign reviewing = site.publications | where: "category", "underreview" | sort: "date" | reverse %}
+    {% for post in reviewing %}
+      {% include pub-card.html %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block reveal" id="experience">
+  <div class="block__head"><h2>Experience and education</h2><a class="block__more" href="{{ base_path }}/cv/">Full CV</a></div>
+  <ul class="timeline">
+    <li><span class="timeline__when">2024 - now</span><div class="timeline__what"><p><strong>PhD Researcher</strong>, LISV (Université Paris-Saclay) and Alten Labs</p><p>Semi-supervised federated learning for object detection on UAVs. CIFRE industrial doctorate, with graduate coursework at MVA (ENS Paris-Saclay).</p></div></li>
+    <li><span class="timeline__when">2025 - now</span><div class="timeline__what"><p><strong>Lecturer</strong>, ECE Paris and ESIEE Paris</p><p>AI, MLOps, Mathematics, Big Data, Full-Stack Data Applications. Two courses taught in English.</p></div></li>
+    <li><span class="timeline__when">2024 - 2025</span><div class="timeline__what"><p><strong>Data Core Team Member</strong>, AtlasIA</p><p>Open-source community for Moroccan Arabic AI: Terjman translation data, first fine-tuning trials of <a href="https://arxiv.org/abs/2409.17912">Atlas-Chat</a>, <a href="https://huggingface.co/blog/imomayiz/terjama-bench">TerjamaBench</a>.</p></div></li>
+    <li><span class="timeline__when">2023 - 2024</span><div class="timeline__what"><p><strong>Deep Learning Engineer</strong>, Lincoln</p><p>Built a patented multi-modal RAG system.</p></div></li>
+    <li><span class="timeline__when">2021 - 2023</span><div class="timeline__what"><p><strong>Two Master's degrees</strong>, Université Paris Cité</p><p>Mathematics and Applications, and Fundamental and Applied Computer Science (MIDS dual-degree programme).</p></div></li>
+    <li><span class="timeline__when">2018 - 2021</span><div class="timeline__what"><p><strong>Bachelor's degree in Mathematics</strong> (with honours), Université Paris-Est Créteil</p></div></li>
+  </ul>
+</section>
+
+<section class="block reveal" id="projects">
+  <div class="block__head"><h2>Projects</h2><a class="block__more" href="{{ base_path }}/portfolio/">All projects</a></div>
+  <div class="projs">
+    {% assign featured = site.portfolio | where: "featured", true | sort: "order" %}
+    {% for post in featured %}
+      {% include project-card.html %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block reveal" id="service">
+  <div class="block__head"><h2>Peer review</h2></div>
+  <p class="home__service"><strong>Journals:</strong> IEEE Transactions on Intelligent Vehicles (T-IV), IEEE Internet of Things Journal (IoT-J), Neural Computing and Applications (NCA).<br><strong>Conferences:</strong> IEEE FLTA 2026.</p>
+</section>

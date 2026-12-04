@@ -6,7 +6,8 @@ status: 'Under review'
 permalink: /publication/federated-semi-supervised-detection
 excerpt: 'A paper on the main problem of my PhD: federated object detection when only the server has labels. Title and results withheld during anonymous review.'
 date: 2026-11-15
-venue: 'anonymous review'
+authors: 'Y. Bardes et al.'
+venue: 'Anonymous review'
 ---
 
 **Authors:** Y. Bardes et al.

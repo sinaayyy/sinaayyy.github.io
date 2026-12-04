@@ -3,8 +3,14 @@ title: "Hardware-Aware Detector Selection for Federated UAV Waste Monitoring"
 collection: publications
 category: conferences
 permalink: /publication/2026-flta-hardware-aware-detector-selection
-excerpt: 'We profile 17 detectors on a Jetson Orin NX, then adapt the selected ones with federated learning across flight altitudes. Adapting the neck beats head-only tuning. Long paper, oral presentation.'
+excerpt: 'We profile 17 detectors on a Jetson Orin NX, then adapt the selected ones with federated learning across flight altitudes. Adapting the neck beats head-only tuning.'
 date: 2026-10-27
+badge: 'IEEE FLTA 2026'
+highlight: 'Oral'
+authors: 'Y. Bardes, O. El Alaoui El Ismaili, H. Soubra, Z. Noumir, A. Ramdane-Chérif'
+links:
+  - label: 'Conference'
+    url: 'https://flta-conference.org/flta-2026/index.php'
 venue: 'IEEE International Conference on Federated Learning Technologies and Applications (FLTA 2026), Paris'
 citation: 'Y. Bardes, O. El Alaoui El Ismaili, H. Soubra, Z. Noumir, A. Ramdane-Chérif. &quot;Hardware-Aware Detector Selection for Federated UAV Waste Monitoring.&quot; <i>IEEE FLTA 2026</i>, Paris.'
 ---

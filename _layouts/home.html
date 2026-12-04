@@ -1,0 +1,49 @@
+---
+layout: default
+---
+
+{% include base_path %}
+
+<div id="main" role="main" class="home">
+  {{ content }}
+</div>
+
+<script>
+  (function () {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var blocks = document.querySelectorAll('.reveal');
+    var i;
+
+    if (calm || !('IntersectionObserver' in window)) {
+      for (i = 0; i < blocks.length; i++) { blocks[i].classList.add('is-visible'); }
+    } else {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      for (i = 0; i < blocks.length; i++) { observer.observe(blocks[i]); }
+    }
+
+    /* Confidence score of the box around the photo: counts up once, like a detector settling. */
+    var score = document.querySelector('[data-count]');
+    if (score && !calm) {
+      var target = parseFloat(score.getAttribute('data-count'));
+      var from = 0.5;
+      var duration = 900;
+      var start = null;
+      score.textContent = from.toFixed(2);
+      var step = function (now) {
+        if (start === null) { start = now; }
+        var t = Math.min((now - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - t, 3);
+        score.textContent = (from + (target - from) * eased).toFixed(2);
+        if (t < 1) { window.requestAnimationFrame(step); }
+      };
+      window.setTimeout(function () { window.requestAnimationFrame(step); }, 900);
+    }
+  })();
+</script>
