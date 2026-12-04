@@ -87,38 +87,40 @@
           draw(from + (target - from) * eased);
           gliding = u < 1 ? window.requestAnimationFrame(step) : null;
         };
+        if (chasing) { window.cancelAnimationFrame(chasing); chasing = null; }
+        if (gliding) { window.cancelAnimationFrame(gliding); }
         goal = target;
         gliding = window.requestAnimationFrame(step);
       };
       var forget = function () {
         while (timers.length) { window.clearTimeout(timers.pop()); }
       };
-      /* Exploring by touch: slowly to the diamond (p = 1), back through the disc to the square
-         (p = infinity), then the disc again. */
+      /* Exploring by touch: to the diamond (p = 1), a pause, through the disc to the square
+         (p = infinity), a pause, then the disc again. */
       var explore = function () {
         forget();
-        rate = 0.06;
-        aim(2);
-        timers.push(window.setTimeout(function () { aim(0); }, 1500));
-        timers.push(window.setTimeout(function () { aim(1); }, 3200));
+        glide(2, 1100);
+        timers.push(window.setTimeout(function () { glide(0, 1700); }, 2400));
+        timers.push(window.setTimeout(function () { glide(1, 1400); }, 5400));
       };
 
-      /* Opening: the photo starts as a square (p = infinity) and slowly becomes a disc (p = 2). */
+      /* Opening: the photo stays a square (p = infinity) for a moment, then slowly becomes a disc (p = 2). */
       draw(calm ? 1 : 0);
       figure.insertBefore(svg, figure.firstChild);
       figure.classList.add('lpball--live');
       if (calm) { return; }
 
-      window.setTimeout(function () { glide(1, 2800); }, 800);
-      window.setTimeout(function () { ready = true; }, 3700);
-      /* With a mouse, p follows the distance to the centre of the photo: diamond (p = 1) at the centre,
-         disc (p = 2) half-way out, square (p = infinity) near the rim. */
+      window.setTimeout(function () { glide(1, 2800); }, 1500);
+      window.setTimeout(function () { ready = true; }, 4400);
+      /* With a mouse, p follows the distance to the centre of the photo: diamond (p = 1) in a small
+         zone around the centre, disc (p = 2) half-way out, square (p = infinity) in an outer band. */
       hit.addEventListener('pointermove', function (event) {
         if (!ready || event.pointerType === 'touch') { return; }
         var box = hit.getBoundingClientRect();
         var dx = event.clientX - (box.left + box.width / 2);
         var dy = event.clientY - (box.top + box.height / 2);
-        var far = Math.min(1, Math.sqrt(dx * dx + dy * dy) / (box.width * 0.44));
+        var reach = Math.sqrt(dx * dx + dy * dy) / (box.width / 2);
+        var far = Math.max(0, Math.min(1, (reach - 0.16) / 0.58));
         forget();
         rate = 0.16;
         aim(2 * (1 - far));
