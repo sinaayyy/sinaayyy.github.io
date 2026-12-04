@@ -17,7 +17,7 @@
 <link rel="icon" href="/images/favicon.ico"/>
 <meta name="theme-color" content="#ffffff"/>
 
-<!-- Light theme by default, whatever the system setting; the toggle still lets a visitor choose dark -->
-<script>try { if (!localStorage.getItem('theme')) { localStorage.setItem('theme', 'light'); } } catch (e) {}</script>
+<!-- Light theme only: no toggle, and the system or a previously saved dark setting is ignored -->
+<script>try { localStorage.setItem('theme', 'light'); } catch (e) {} document.documentElement.removeAttribute('data-theme');</script>
 
 <!-- end custom head snippets -->
