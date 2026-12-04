@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">Drone waste detection app: drone patrol data goes through an Airflow pipeline into the app database; a FastAPI service serves models from an MLflow registry to a map application; Prometheus, Grafana, Alertmanager and GitHub Actions around it</title>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2b2d2c"/>
+    </marker>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0d6a5d"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#ffffff"/>
+
+  <!-- Everything runs from one compose file -->
+  <rect x="14" y="24" width="772" height="408" rx="12" fill="none" stroke="#b9b6ad" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <rect x="30" y="14" width="150" height="20" fill="#ffffff"/>
+  <text x="38" y="29" font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="1.5" fill="#6a6f6c">DOCKER COMPOSE</text>
+
+  <!-- Drone and its patrol database -->
+  <g stroke="#2b2d2c" stroke-width="1.6" fill="#ffffff" stroke-linecap="round">
+    <path d="M70 94 L50 80 M70 94 L90 80 M70 94 L50 108 M70 94 L90 108" fill="none"/>
+    <circle cx="50" cy="80" r="8"/><circle cx="90" cy="80" r="8"/><circle cx="50" cy="108" r="8"/><circle cx="90" cy="108" r="8"/>
+  </g>
+  <rect x="60" y="88" width="20" height="12" rx="2" fill="#2b2d2c"/>
+  <path d="M70 120 V130" stroke="#2b2d2c" stroke-width="1.4" fill="none" marker-end="url(#ink)"/>
+  <path d="M40 142 V172 A30 7 0 0 0 100 172 V142" fill="#ffffff" stroke="#2b2d2c" stroke-width="1.4"/>
+  <ellipse cx="70" cy="142" rx="30" ry="7" fill="#ffffff" stroke="#2b2d2c" stroke-width="1.4"/>
+  <text x="70" y="198" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#6a6f6c">patrol DB</text>
+
+  <!-- Airflow pipeline -->
+  <text x="180" y="62" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="bold" fill="#2b2d2c">Airflow</text>
+  <g fill="#ffffff" stroke="#2b2d2c" stroke-width="1.2">
+    <rect x="134" y="76" width="92" height="24" rx="12"/>
+    <rect x="134" y="110" width="92" height="24" rx="12"/>
+    <rect x="134" y="144" width="92" height="24" rx="12"/>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#2b2d2c" text-anchor="middle">
+    <text x="180" y="92">extract</text>
+    <text x="180" y="126">conf &gt;= 0.65</text>
+    <text x="180" y="160">load</text>
+  </g>
+  <g stroke="#2b2d2c" stroke-width="1.2" fill="none">
+    <path d="M180 100 V110"/><path d="M180 134 V144"/>
+  </g>
+  <text x="180" y="188" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#6a6f6c">every 10 min</text>
+  <path d="M102 158 H116 V88 H130" stroke="#2b2d2c" stroke-width="1.4" fill="none" marker-end="url(#ink)"/>
+  <path d="M226 156 H264" stroke="#2b2d2c" stroke-width="1.4" fill="none" marker-end="url(#ink)"/>
+
+  <!-- Application database -->
+  <path d="M268 142 V172 A30 7 0 0 0 328 172 V142" fill="#ffffff" stroke="#2b2d2c" stroke-width="1.4"/>
+  <ellipse cx="298" cy="142" rx="30" ry="7" fill="#ffffff" stroke="#2b2d2c" stroke-width="1.4"/>
+  <text x="298" y="198" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#6a6f6c">app DB</text>
+  <path d="M298 131 V98 H352" stroke="#0d6a5d" stroke-width="1.6" fill="none" marker-start="url(#teal)" marker-end="url(#teal)"/>
+
+  <!-- API and model registry -->
+  <rect x="356" y="72" width="140" height="52" fill="#e8f2f0" stroke="#0d6a5d" stroke-width="1.8"/>
+  <text x="426" y="95" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="bold" fill="#094a41">FastAPI</text>
+  <text x="426" y="113" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#0d6a5d">/predict  /history</text>
+  <g fill="#0d6a5d">
+    <rect x="360" y="150" width="28" height="14" rx="3" opacity="0.9"/><rect x="394" y="150" width="28" height="14" rx="3" opacity="0.7"/><rect x="428" y="150" width="28" height="14" rx="3" opacity="0.55"/><rect x="462" y="150" width="28" height="14" rx="3" opacity="0.4"/>
+    <rect x="360" y="170" width="28" height="14" rx="3" opacity="0.8"/><rect x="394" y="170" width="28" height="14" rx="3" opacity="0.6"/><rect x="428" y="170" width="28" height="14" rx="3" opacity="0.45"/><rect x="462" y="170" width="28" height="14" rx="3" opacity="0.3"/>
+  </g>
+  <path d="M426 146 V128" stroke="#0d6a5d" stroke-width="1.6" fill="none" marker-end="url(#teal)"/>
+  <text x="426" y="206" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="bold" fill="#2b2d2c">MLflow Registry</text>
+  <text x="426" y="221" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#6a6f6c">8 detection models</text>
+
+  <!-- Operator application with its map -->
+  <text x="560" y="62" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="bold" fill="#2b2d2c">Operator app</text>
+  <rect x="560" y="72" width="204" height="124" rx="6" fill="#f3f1eb"/>
+  <path d="M560 150 C610 130 660 172 764 140" stroke="#cfe0de" stroke-width="11" fill="none"/>
+  <g stroke="#ffffff" stroke-width="4" fill="none">
+    <path d="M600 72 V196"/><path d="M560 108 H764"/><path d="M704 72 L684 196"/>
+  </g>
+  <rect x="560" y="72" width="204" height="124" rx="6" fill="none" stroke="#2b2d2c" stroke-width="1.4"/>
+  <g fill="#c98a1b" stroke="#ffffff" stroke-width="1.6">
+    <circle cx="588" cy="94" r="6"/><circle cx="642" cy="128" r="6"/><circle cx="728" cy="94" r="6"/><circle cx="742" cy="172" r="6"/><circle cx="616" cy="178" r="6"/>
+  </g>
+  <g fill="#0d6a5d" stroke="#ffffff" stroke-width="1.6">
+    <circle cx="668" cy="92" r="6"/><circle cx="712" cy="150" r="6"/>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="11" fill="#6a6f6c">
+    <circle cx="566" cy="212" r="4.5" fill="#0d6a5d"/><text x="576" y="216">manual upload</text>
+    <circle cx="682" cy="212" r="4.5" fill="#c98a1b"/><text x="692" y="216">drone patrol</text>
+  </g>
+  <text x="662" y="236" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#6a6f6c">Streamlit + Folium</text>
+  <path d="M500 98 H556" stroke="#0d6a5d" stroke-width="1.6" fill="none" marker-start="url(#teal)" marker-end="url(#teal)"/>
+
+  <g transform="translate(0 14)">
+  <!-- Observability -->
+  <text x="36" y="268" font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="1.5" fill="#6a6f6c">OBSERVABILITY</text>
+  <g fill="#ffffff" stroke="#2b2d2c" stroke-width="1.4">
+    <rect x="62" y="290" width="56" height="40"/>
+    <rect x="202" y="290" width="56" height="40"/>
+    <rect x="342" y="290" width="56" height="40"/>
+  </g>
+  <g fill="#2b2d2c">
+    <rect x="73" y="308" width="8" height="14"/><rect x="86" y="298" width="8" height="24"/><rect x="99" y="304" width="8" height="18"/>
+  </g>
+  <polyline points="208,320 218,312 228,316 238,302 246,308 252,298" fill="none" stroke="#0d6a5d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M370 297 C363 297 361 303 361 309 V315 L357 320 H383 L379 315 V309 C379 303 377 297 370 297 Z" fill="#fbe98a" stroke="#2b2d2c" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="370" cy="323.5" r="2.4" fill="#2b2d2c"/>
+  <g stroke="#2b2d2c" stroke-width="1.4" fill="none">
+    <path d="M124 310 H196" marker-end="url(#ink)"/>
+    <path d="M264 310 H336" marker-end="url(#ink)"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="bold" fill="#2b2d2c" text-anchor="middle">
+    <text x="90" y="354">Prometheus</text>
+    <text x="230" y="354">Grafana</text>
+    <text x="370" y="354">Alertmanager</text>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="11" fill="#6a6f6c" text-anchor="middle">
+    <text x="90" y="370">API metrics</text>
+    <text x="230" y="370">dashboard</text>
+    <text x="370" y="370">alert rules</text>
+  </g>
+
+  <!-- CI/CD -->
+  <text x="520" y="268" font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="1.5" fill="#6a6f6c">CI/CD</text>
+  <g stroke="#2b2d2c" stroke-width="1.4" fill="none">
+    <path d="M565 310 H625" marker-end="url(#ink)"/>
+    <path d="M661 310 H721" marker-end="url(#ink)"/>
+  </g>
+  <g fill="#e8f2f0" stroke="#0d6a5d" stroke-width="1.8">
+    <circle cx="548" cy="310" r="15"/><circle cx="644" cy="310" r="15"/><circle cx="740" cy="310" r="15"/>
+  </g>
+  <g fill="none" stroke="#0d6a5d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M541 310 L546 315 L555 304"/><path d="M637 310 L642 315 L651 304"/><path d="M733 310 L738 315 L747 304"/>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#2b2d2c" text-anchor="middle">
+    <text x="548" y="346">tests</text>
+    <text x="644" y="346">build</text>
+    <text x="740" y="346">push</text>
+  </g>
+  <text x="644" y="372" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="bold" fill="#2b2d2c">GitHub Actions</text>
+  </g>
+</svg>

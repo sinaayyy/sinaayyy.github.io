@@ -4,7 +4,7 @@ excerpt: "Web app to learn vocabulary with flashcards, first built for Arabic, o
 collection: portfolio
 theme: "Products"
 featured: true
-order: 2
+order: 4
 kind: "Website"
 image: "portfolio/mufradat.jpg"
 image_alt: "Start screen of Mufradat, asking which language to learn"

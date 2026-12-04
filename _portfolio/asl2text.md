@@ -4,7 +4,7 @@ excerpt: "Google Kaggle competition, silver medal (top 4%). Sign language video 
 collection: portfolio
 theme: "Challenges"
 featured: true
-order: 3
+order: 1
 kind: "Kaggle silver medal"
 medal: true
 image: "portfolio/asl2text.svg"

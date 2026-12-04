@@ -4,7 +4,7 @@ excerpt: "Online booking site for event equipment rental, in production at momen
 collection: portfolio
 theme: "Products"
 featured: true
-order: 1
+order: 3
 kind: "Website"
 image: "portfolio/moment.jpg"
 image_alt: "Home page of the Moment rental website, with a delivery map"

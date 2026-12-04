@@ -4,7 +4,7 @@ excerpt: "Optiver Kaggle competition, silver medal (top 4%). Time-series model f
 collection: portfolio
 theme: "Challenges"
 featured: true
-order: 4
+order: 2
 kind: "Kaggle silver medal"
 medal: true
 image: "portfolio/nasdaq.svg"
