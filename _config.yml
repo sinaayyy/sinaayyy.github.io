@@ -170,6 +170,7 @@ include:
   - _pages
   - files
 exclude:
+  - tools
   - markdown_generator
   - talkmap
   - talkmap.py
