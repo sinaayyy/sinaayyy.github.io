@@ -14,7 +14,7 @@ links:
     url: 'https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/paper/main.pdf'
   - label: 'Code and Lean proof'
     url: 'https://github.com/sinaayyy/redundant-gaussian-expansions'
-venue: 'Preprint, 2026'
+venue: 'Preprint'
 image: 'pubs/one-extra-digit.png'
 image_alt: 'Number of digit words landing on each point of the plane; the record holders are circled and the center is one of them'
 ---
