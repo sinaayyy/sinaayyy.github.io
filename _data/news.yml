@@ -1,6 +1,9 @@
 # News shown on the home page, most recent first.
 # "text" may contain HTML links.
 
+- date: "12 / 2026"
+  text: 'New preprint in mathematics: which point of the plane has the most spellings with one digit too many? See the <a href="https://sinaayyy.github.io/redundant-gaussian-expansions/">visual explanation</a>.'
+
 - date: "11 / 2026"
   text: 'Presented <a href="/publication/2026-mveo-waste-items-to-cleanup-units">From Waste Items to Cleanup Units</a> at BMVC 2026 (MVEO Workshop), Lancaster.'
 

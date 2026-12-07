@@ -91,6 +91,8 @@ publication_category:
     title: 'Conference and Workshop Papers'
   underreview:
     title: 'Under Review'
+  maths:
+    title: 'Mathematics (independent work)'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews

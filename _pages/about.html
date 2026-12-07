@@ -71,6 +71,11 @@ redirect_from:
     {% for post in reviewing %}
       {% include pub-card.html %}
     {% endfor %}
+    <p class="pubs__label">Mathematics (independent work)</p>
+    {% assign maths = site.publications | where: "category", "maths" | sort: "date" | reverse %}
+    {% for post in maths %}
+      {% include pub-card.html %}
+    {% endfor %}
   </div>
 </section>
 
