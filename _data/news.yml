@@ -2,6 +2,9 @@
 # "text" may contain HTML links.
 
 - date: "12 / 2026"
+  text: 'New preprint in mathematics: among all ways to cut a polygon into triangles, the fan has the fewest complete pairings of corners. See the <a href="https://sinaayyy.github.io/maximal-matchings-triangulations/">visual explanation</a>.'
+
+- date: "12 / 2026"
   text: 'New preprint in mathematics: which point of the plane has the most spellings with one digit too many? See the <a href="https://sinaayyy.github.io/redundant-gaussian-expansions/">visual explanation</a>.'
 
 - date: "11 / 2026"
