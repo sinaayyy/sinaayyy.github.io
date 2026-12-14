@@ -16,12 +16,12 @@ links:
     url: 'https://github.com/sinaayyy/redundant-gaussian-expansions'
 venue: 'Preprint'
 image: 'pubs/one-extra-digit.png'
-image_alt: 'Number of digit strings landing on each point of the plane; the record holders are circled and zero is one of them'
+image_alt: 'Number of representations of length 5 of each Gaussian integer in base −1+i with digits 0, 1, 2; zero is outlined with 5 representations and no cell has more'
 ---
 
-![Number of digit strings landing on each point of the plane; the record holders are circled and zero is one of them](/images/pubs/one-extra-digit.png)
+![Number of representations of length 5 of each Gaussian integer in base −1+i with digits 0, 1, 2; zero is outlined with 5 representations and no cell has more](/images/pubs/one-extra-digit.png)
 
-*Each square is a point of the plane; darker means more representations. Zero is always among the record holders.*
+*Base −1+i, digits 0, 1, 2, length 5. Each cell is a Gaussian integer and the number in it counts its representations of length 5. The outlined cell is 0: it has 5 representations, and no cell has more.*
 
 **Author:** Y. Bardes. Independent work in mathematics.
 
