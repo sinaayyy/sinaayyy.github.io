@@ -92,7 +92,7 @@ publication_category:
   underreview:
     title: 'Under Review'
   maths:
-    title: 'Mathematics (independent work)'
+    title: 'Mathematics (spare-time side work, outside my AI research)'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews

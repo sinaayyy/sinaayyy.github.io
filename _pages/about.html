@@ -71,11 +71,6 @@ redirect_from:
     {% for post in reviewing %}
       {% include pub-card.html %}
     {% endfor %}
-    <p class="pubs__label">Mathematics (independent work)</p>
-    {% assign maths = site.publications | where: "category", "maths" | sort: "date" | reverse %}
-    {% for post in maths %}
-      {% include pub-card.html %}
-    {% endfor %}
   </div>
 </section>
 
@@ -97,6 +92,17 @@ redirect_from:
     {% assign featured = site.portfolio | where: "featured", true | sort: "order" %}
     {% for post in featured %}
       {% include project-card.html %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block reveal" id="math-side-projects">
+  <div class="block__head"><h2>Side projects in mathematics</h2></div>
+  <p class="block__lead">Occasional problems in discrete mathematics and number theory explored in my spare time, outside my main AI research.</p>
+  <div class="pubs">
+    {% assign maths = site.publications | where: "category", "maths" | sort: "date" | reverse %}
+    {% for post in maths %}
+      {% include pub-card.html %}
     {% endfor %}
   </div>
 </section>
